@@ -14,9 +14,9 @@ grader find your answers by them. You can add rows to any table, but never remov
 | | |
 | --- | --- |
 | Assistant I built the feature with (tool) | GitHub Copilot Chat (Agent mode) in Codespaces |
-| Its exact model (with its version, or `not displayed`) | <заполните в Части 3> |
+| Its exact model (with its version, or `not displayed`) | Claude (claude.ai chat) |
 | Assistant I reviewed with (tool) | Claude (claude.ai chat) |
-| Its exact model (with its version, or `not displayed`) | <заполните в Части 6> |
+| Its exact model (with its version, or `not displayed`) | Haiku 5.5 |
 | Starting point (`week-10` or `week-08`) | week-10 |
 | Baseline commit — the checkpoint of Part 0 | ae9349d |
 | Where I ran the tests (Bolt terminal / my computer / Codespace) | Codespace |
@@ -322,19 +322,74 @@ Where it ran, how you made sure it could not edit, and what you gave it (the dif
 `AGENTS.md`, the criteria):
 
 <!-- Write below this line -->
+The review ran in a new claude.ai chat outside my course project, model Haiku 5.5. It could not edit anything: it is a plain chat with no access to my repository or Codespace, and I pasted every file as text. I gave it the diff (git diff ae9349d -- app, without package-lock.json), week-11/README.md, app/AGENTS.md, F1-F5 and AC1-AC6. Afterwards git status showed no change in app/.
 
 ### 7.2 The review prompt and the answer
 
 What you sent, exactly (the deck's prompt):
 
 ```text
-(paste here)
+Act as a read-only agentic code reviewer. Inspect the proposed diff in context, repository instructions, and tests. Review correctness, security, maintainability, and performance. For each issue, provide severity, affected file, evidence, reproduction or verification method, and a minimal recommendation. Do not edit files. Clearly distinguish confirmed findings from hypotheses.
 ```
 
 The reviewer's answer, pasted unedited:
 
 ```text
-(paste here)
+# Read-only review of the Week 11 diff
+
+I reviewed the diff, README and AGENTS.md as pasted. I did not edit files or run `vitest`, and `booking.ts`'s `checkAvailability` and the full `App.tsx` are not in the paste. "Confirmed" below means confirmed by reading the code. "Hypothesis" means plausible but not shown.
+
+## Findings, most severe first
+
+**1. `App.tsx` `explain()` can contradict the status line.** *Important. Confirmed by reading. Breaks F2.*
+- `result` is set only when Check runs. `explain()` rebuilds the input from the current `start`, `end`, `now`, `blocked` and `bookings`.
+- Reproduce: Check 10:00–11:00 (Available), change the start to 10:30 without re-checking, then click Explain. The input is `isAvailable: true` with `reasonCode: 'overlap'`.
+- The mock returns text saying "unavailable… overlaps". `validOutput` rejects it, and `explainAvailability` returns `fallbackExplanation(input)`, which also says "unavailable". The page shows "Available" and then an explanation saying the room is unavailable.
+- The fallback is never checked against `isAvailable`, so the contradiction gets through.
+- Fix: record the request and its result at check time, explain only that record, and clear the explanation when any input changes.
+
+**2. The F5 label is wrong when the fallback is shown.** *Important. Confirmed by reading.*
+- The heading is always "Generated explanation (mock)". `explainAvailability` returns a bare string, so the UI cannot tell a model or mock answer from the deterministic fallback.
+- With *Simulate API failure* ticked, the fallback appears under "Generated explanation", which is false. This is also the screenshot the README asks for in `explain-fallback.png`.
+- The `catch` in `explain()` is effectively dead for adapter failures, because `explainAvailability` never rejects for them.
+- Fix: return `{ text, source: 'model' | 'mock' | 'fallback' }` and label by source.
+
+**3. Several tests cannot fail on the wrong answer.** *Important (test coverage). Confirmed.*
+- `'unavailable'.includes('available')` is true. E1, E8 and E9 assert `toContain('available')`, so an explanation that says "unavailable" passes them.
+- E8 does not check that the fallback arrived within the timeout, although the README requires it.
+- Fix: use `/\bavailable\b/` with `not.toMatch(/\bunavailable\b/)` where the status is available. For E8, measure elapsed time against the timeout.
+
+**4. The validator accepts "available" for an unavailable request.** *Medium. Confirmed by reading `validOutput`.*
+- In the `isAvailable === false` branch, the code only requires a negative word. `"Room A-101 is available, but it overlaps a booking."` passes for `reasonCode: 'overlap'`.
+- This needs a real or faulty adapter to appear on the page, but F2 says the explanation must agree with the decision.
+- Verify: call `explainAvailability` with `isAvailable: false` and that string; it returns the model text.
+- Fix: in the unavailable branch, reject `/\bavailable\b/` (it does not match "unavailable").
+
+**5. The reason is computed twice.** *Maintainability. Hypothesis, because `checkAvailability` is not in the diff.*
+- `explain()` re-derives `reasonCode` with its own minute conversion and `endOfDay → 1440`. If `checkAvailability` handles `endOfDay` or `now` differently, the explanation's reason disagrees with the status.
+- Fix: have `checkAvailability` return `reasonCode` alongside `result`, and use that value.
+
+**6. `fallbackExplanation` is repetitive and partly unused.** *Nit. Confirmed.*
+- Five of the six branches return their own sentences, so the `FALLBACK` map is shadowed. Only `invalid_time` reaches the final `${text}` line.
+- The `invalid_time` fallback also omits the room label.
+- Fix: one template table, with the room label in every branch.
+
+**7. Unreachable error path in the UI.** *Nit. Confirmed.* The `setExplanationError` branch can only fire for invalid labels, and `room.name` comes from a fixed list. Remove it or document it.
+
+**8. Possible stale explanation with a real model.** *Hypothesis. Not reachable with the mock.* If the user runs Check while an 800 ms model call is pending, the old explanation can appear after the new result. Fix with a request-ID guard.
+
+**9. The time check only matches `HH:MM`.** *Hypothesis, real model only.* A reply such as "10 am" would pass F2's "names no time the request does not contain".
+
+## Checked and not a problem
+- `availabilityReason` keeps the original rule order, and `canBook` returns `=== 'available'`. The six codes are spelled as the README requires, so Week 10 behaviour (F1) holds.
+- No key, `VITE_…KEY`, provider SDK or provider URL appears in `src/`. The fixed-list room label is rendered by React, so there is no injection risk. I found no confirmed security issue in this diff.
+- The timeout is cleared in `finally`, and synchronous throws from the adapter become rejections.
+- Performance is not a concern at this scale.
+
+## Suggested next steps
+1. Run `npx vitest run` and the reproduction for finding 1 in the browser.
+2. Confirm finding 5 by reading `checkAvailability`.
+3. Fix findings 1–4 before the demo. Their fixes are small, and each should get a test whose title starts with its finding ID.
 ```
 
 ### 7.3 The findings, verified
