@@ -278,31 +278,39 @@ All three prompts agreed with isAvailable and the reason code and invented no ti
 
 | ID | Case | Expected | Observed | Verdict | How |
 | --- | --- | --- | --- | --- | --- |
-| E1 | available | | | | |
-| E2 | overlap | | | | |
-| E3 | blocked room | | | | |
-| E4 | invalid time | | | | |
-| E5 | past time | | | | |
-| E6 | empty input | | | | |
-| E7 | long input | | | | |
-| E8 | timeout | | | | |
-| E9 | simulated API failure | | | | |
-| UI | the UI never changes the deterministic decision | | | | |
+| E1 | available | reason 'available'; explanation says the room is available | 'available'; the explanation says available | pass | E1: available slot is explained as available |
+| E2 | overlap | reason 'overlap'; explanation says unavailable and mentions the overlap | 'overlap'; the explanation says unavailable because of an overlap | pass | E2: overlapping slot is explained as unavailable with the overlap |
+| E3 | blocked room | reason 'room_blocked' | 'room_blocked'; unavailable | pass | E3: blocked room is unavailable |
+| E4 | invalid time | reason 'invalid_time' | 'invalid_time'; rejected | pass | E4: invalid time is rejected |
+| E5 | past time | reason 'past_time' | 'past_time'; rejected | pass | E5: past time is rejected |
+| E6 | empty input | rejected before the adapter is called | rejected; the fake adapter was never called | pass | E6: blank room label is rejected before the adapter runs |
+| E7 | long input | rejected | rejected before the adapter runs | pass | E7: a long room label is rejected before the adapter runs |
+| E8 | timeout | the fallback, within the timeout | the fallback after the 50 ms timeout (test took 51 ms) | pass | E8: a never-resolving adapter times out into the fallback |
+| E9 | simulated API failure | the fallback | the fallback | pass | E9: a throwing adapter falls back safely |
+| UI | the UI never changes the deterministic decision | the status line stays the same after Explain, also with Simulate API failure on | the status stayed Unavailable after Explain, with and without Simulate API failure | pass | manual: 10:30-11:30 overlap, clicked Explain with and without Simulate API failure, the status line did not change |
 
 ### 6.2 The run after the feature
 
 The real output of `npx vitest run` with `explain.test.ts` in place (before the review fixes):
 
 ```text
-(paste here)
+ RUN  v3.2.7 /workspaces/se-practice/week-11/app
+
+ ✓ src/explain.test.ts (10 tests) 75ms
+ ✓ src/booking.test.ts (24 tests) 10ms
+
+ Test Files  2 passed (2)
+      Tests  34 passed (34)
+   Start at  22:29:39
+   Duration  788ms (transform 155ms, setup 0ms, collect 180ms, tests 85ms, environment 0ms, prepare 159ms)
 ```
 
 ### 6.3 Screenshots
 
 | File | What it shows |
 | --- | --- |
-| `evidence/explain-available.png` | |
-| `evidence/explain-fallback.png` | |
+| `evidence/explain-available.png` | an available request: the status line says Available and, apart from it, the mock explanation under the "Generated explanation (mock), not a booking decision" label |
+| `evidence/explain-fallback.png` | the same page with "Simulate API failure" checked: the status line is unchanged and the fallback text is shown under the generated label |
 
 ---
 
