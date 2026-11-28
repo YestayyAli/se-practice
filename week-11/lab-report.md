@@ -159,33 +159,50 @@ student input (roomLabel, start, end)
 What you sent, exactly (the deck's prompt, and the contract if you sent it):
 
 ```text
-(paste here)
+Context: the project is in week-11/app (Vite + React + TypeScript + Vitest). Contract (follow it exactly):
+- In src/booking.ts add and export availabilityReason(request) that returns one of these strings: 'available', 'invalid_time', 'past_time', 'too_long', 'room_blocked', 'overlap', using the same rules and the same order as canBook. Then make canBook return availabilityReason(request) === 'available'. Do not change any rule, comparison or limit. Do not change booking.test.ts.
+- Create src/explain.ts that exports: the type ExplainInput { roomLabel, start, end, isAvailable, reasonCode }; SYSTEM_INSTRUCTION (a placeholder string for now); mockAdapter (builds a sentence from the input, no network); FALLBACK texts per reason code and a fallbackExplanation(input) function; explainAvailability(input, adapter, timeoutMs) that validates the input (roomLabel 1-60 chars after trim, start/end "HH:MM", isAvailable boolean, reasonCode one of the six), calls the adapter with a timeout made with setTimeout, validates the output { explanation } (not empty, at most 280 characters, at most two sentences, agrees with isAvailable, contains no HH:MM time that is not start or end) and returns the fallback on timeout, error or bad output. It must never change isAvailable.
+- In src/App.tsx: add an "Explain availability" button, a "Simulate API failure" checkbox that switches to a failing adapter, and show the result under the label "Generated explanation (mock), not a booking decision", separate from the status line.
+- No fetch, no API keys, no VITE_ variables, no provider SDKs anywhere in src/.
+
+Act as a software engineer. Extend the existing Smart Campus checker with an optional explanation feature. Preserve all booking rules and tests. The deterministic checker must remain authoritative. First, implement a mock adapter, validate inputs and outputs, handle failures gracefully, and describe each changed file. Do not add login, a database, real personal data, or client-side API secrets.
 ```
 
 The assistant's answer, pasted unedited (its description of each changed file is enough if the code
 is long):
 
 ```text
-(paste here)
+Implemented the Week 11 explanation feature.
+Changed:
+- booking.ts: added availabilityReason() and made canBook() use it while preserving all rules.
+- explain.ts: added input/output validation, mock adapter, fallbacks, timeout handling, and API-failure safety.
+- App.tsx: added the explanation button, failure checkbox, and separate generated-explanation label.
+- index.css: added styling for the explanation controls and result.
+- explain.test.ts: added timeout, failure, validation, and fallback coverage.
+Verification:
+- npm test: 30 tests passed.
+- npm run build: production build passed.
 ```
 
 ### 4.2 Every changed file, decided
 
-**Decision:** `accept`, `modify` or `reject`.
+**Decision:** `accept`.
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
-| | | | |
+| `app/src/booking.ts` | added and exported availabilityReason with the six reason codes; canBook now uses it | accept | I compared every removed condition with the new function: same limits, same order, so no rule changed (F1) and the old suite stays green |
+| `app/src/explain.ts` | new module: input validation, mockAdapter, explainAvailability with a setTimeout timeout, output check, fallback per reason code, SYSTEM_INSTRUCTION | accept | it uses the contract field names exactly, has no network call and no key, and never changes isAvailable |
+| `app/src/App.tsx` | added the Explain availability button, the Simulate API failure checkbox and the separate generated-explanation label | accept | the status line still comes from canBook; the explanation is shown apart and labelled as generated (F5); no fetch to any API |
+| `app/src/index.css` | added styling for the explanation controls and result | accept | style only, no logic changed |
+| `app/src/explain.test.ts` | new test file: timeout, failure, validation and fallback tests | accept | the tests use fake adapters in the test file and do not mock or change the booking module; I will rename the titles to E1-E9 in Task 5 |
 
 ### 4.3 The adapter
 
 | | |
 | --- | --- |
-| The mock adapter (its name in `explain.ts`) | |
-| The timeout (milliseconds) | |
-| A real-model adapter too? (`no`, or `yes` and where it runs, and where its key lives) | |
+| The mock adapter (its name in `explain.ts`) | mockAdapter |
+| The timeout (milliseconds) | 800 |
+| A real-model adapter too? (`no`, or `yes` and where it runs, and where its key lives) | no |
 
 ---
 
