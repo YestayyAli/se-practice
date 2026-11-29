@@ -14,13 +14,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 | | |
 | --- | --- |
 | Assistant I built the feature with (tool) | GitHub Copilot Chat (Agent mode) in Codespaces |
-| Its exact model (with its version, or `not displayed`) | Claude (claude.ai chat) |
+| Its exact model (with its version, or `not displayed`) | MAI Code 2 Flash (Copilot Auto) |
 | Assistant I reviewed with (tool) | Claude (claude.ai chat) |
-| Its exact model (with its version, or `not displayed`) | Haiku 5.5 |
+| Its exact model (with its version, or `not displayed`) | Claude Haiku 5.5 |
 | Starting point (`week-10` or `week-08`) | week-10 |
 | Baseline commit — the checkpoint of Part 0 | ae9349d |
 | Where I ran the tests (Bolt terminal / my computer / Codespace) | Codespace |
-| Vitest version (the `RUN  v…` line of a run) | 3.2.4 |
+| Vitest version (the `RUN  v…` line of a run) | 3.2.7 |
 
 ---
 
@@ -28,11 +28,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ### 2.1 The project's commands
 
-Run each command in `week-11/app/` before any change. **Exists:** `no`. **Result:** `missing`.
+Run each command in `week-11/app/` before any change. **Exists:** `yes` or `no`. **Result:**
+`pass`, `fail`, `missing` or `not run`.
 
 | Command | Exists | Result | Note |
 | --- | --- | --- | --- |
-| `npx vitest run` | yes | pass | 12 tests passed |
+| `npx vitest run` | yes | pass | 24 tests passed |
 | `npm run build` | yes | pass | vite build finished without errors |
 | `npm run lint` | no | missing | npm error Missing script: "lint" |
 
@@ -123,13 +124,6 @@ F1–F5 (README §3.4), then what the student sees in each failure:
 | The model fails (error, no key) | The same fallback sentence built from the reason code; the page keeps working |
 | The model's answer contradicts the decision, or invents a detail | The answer is discarded by the output check and the fallback sentence is shown instead |
 
-| Failure | What the student sees |
-| --- | --- |
-| Invalid input (empty, malformed, too long) | Input error message; no explanation requested; status remains unchanged |
-| The model times out | fallback text from reasonCode |
-| The model fails (error, no key) | fallback text |
-| The model's answer contradicts the decision, or invents a detail | The response is discarded, and a fallback is shown |
-
 ### 3.4 The flow
 
 A written flow with arrows (`->`), or a diagram in a code block. Name your checker function and the
@@ -186,7 +180,7 @@ Verification:
 
 ### 4.2 Every changed file, decided
 
-**Decision:** `accept`.
+**Decision:** `accept`, `modify` or `reject`.
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
@@ -457,6 +451,19 @@ index dd6aab9..4e91f87 100644
 +
    test('E1: available slot is explained as available', async () => {
      const request = {
+       start: 11 * 60,
+diff --git a/week-11/app/src/explain.ts b/week-11/app/src/explain.ts
+index 8904446..89897bb 100644
+--- a/week-11/app/src/explain.ts
++++ b/week-11/app/src/explain.ts
+@@ -84,6 +84,7 @@ function validOutput(input: ExplainInput, output: unknown): output is ExplainOut
+   if (input.isAvailable) {
+     if (!/(^|\W)available($|\W)/.test(lower) || /unavailable|not\s+available/.test(lower)) return false;
+   } else {
++    if (/\bavailable\b/i.test(text)) return false;
+     const negative = /unavailable|not\s+available|blocked|overlap|past|invalid|longer than|120 minutes/.test(lower);
+     if (!negative) return false;
+   }
 ```
 
 ### 8.2 The second fix
@@ -498,15 +505,110 @@ index ceef01c..8a6a7a9 100644
 -    setResult(decision.result);
 +    if (decision.result === null) {
 +      setCheckedInput(null);
++    } else {
++      const toMinutes = (value: string) => {
++        const [hours, minutes] = value.split(':').map(Number);
++        return hours * 60 + minutes;
++      };
++      setCheckedInput({
++        roomLabel: room.name,
++        start,
++        end: endOfDay ? '24:00' : end,
++        isAvailable: decision.result,
++        reasonCode: availabilityReason({
++          start: toMinutes(start),
++          end: endOfDay ? 1440 : toMinutes(end),
++          now: toMinutes(now),
++          blocked,
++          bookings: room.bookings,
++        }),
++      });
++    }
+     setExplanation('');
+     setExplanationError('');
+   }
+ 
+   async function explain() {
+     setExplanationError('');
+-    if (result === null) {
++    if (checkedInput === null) {
+       setExplanationError('Check a valid availability request before explaining it.');
+       setExplanation('');
+       return;
+     }
+ 
+-    const toMinutes = (value: string) => {
+-      const [hours, minutes] = value.split(':').map(Number);
+-      return hours * 60 + minutes;
+-    };
+-    const effectiveEnd = endOfDay ? '24:00' : end;
+-    const input: ExplainInput = {
+-      roomLabel: room.name,
+-      start,
+-      end: effectiveEnd,
+-      isAvailable: result,
+-      reasonCode: availabilityReason({
+-        start: toMinutes(start),
+-        end: endOfDay ? 1440 : toMinutes(end),
+-        now: toMinutes(now),
+-        blocked,
+-        bookings: room.bookings,
+-      }),
+-    };
+-
+     const failingAdapter = async () => {
+       throw new Error('Simulated adapter failure');
+     };
+ 
+     try {
+-      const text = await explainAvailability(input, simulateFailure ? failingAdapter : mockAdapter, 800);
++      const text = await explainAvailability(checkedInput, simulateFailure ? failingAdapter : mockAdapter, 800);
+       setExplanation(text);
+     } catch (caught) {
+       setExplanationError(caught instanceof Error ? caught.message : 'Could not explain availability.');
+@@ -84,20 +90,20 @@ export default function App() {
+       <h1>Smart Campus Room Availability</h1>
+       <div className="row">
+         <label>Room
+-          <select value={roomId} onChange={e => setRoomId(e.target.value)}>
++          <select value={roomId} onChange={e => { setRoomId(e.target.value); clearExplanation(); }}>
+             {ROOMS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
+           </select>
+         </label>
+         <label>Current time<input type="time" value={now} onChange={e => setNow(e.target.value)} /></label>
+-        <label>Start<input type="time" value={start} onChange={e => setStart(e.target.value)} /></label>
+-        <label>End<input type="time" value={end} disabled={endOfDay} onChange={e => setEnd(e.target.value)} /></label>
++        <label>Start<input type="time" value={start} onChange={e => { setStart(e.target.value); clearExplanation(); }} /></label>
++        <label>End<input type="time" value={end} disabled={endOfDay} onChange={e => { setEnd(e.target.value); clearExplanation(); }} /></label>
+         <label className="inline"><input type="checkbox" checked={endOfDay} onChange={e => setEndOfDay(e.target.checked)} /> Ends at 24:00</label>
+         <label className="inline"><input type="checkbox" checked={blocked} onChange={e => setBlocked(e.target.checked)} /> Room blocked</label>
+       </div>
+       <button onClick={check}>Check availability</button>
+       {error && <p className="error">{error}</p>}
+-      {result !== null && (
+-        <p className={`result ${result ? 'available' : 'unavailable'}`}>{result ? 'Available' : 'Unavailable'}</p>
++      {checkedInput !== null && (
++        <p className={`result ${checkedInput.isAvailable ? 'available' : 'unavailable'}`}>{checkedInput.isAvailable ? 'Available' : 'Unavailable'}</p>
+       )}
+       <div className="explain-controls">
+         <button onClick={explain}>Explain availability</button>
 ```
-
+ 
 ### 8.3 The final run
 
 The real output of the **full** suite after both fixes: the old booking tests and the feature tests
 together. Every test must pass.
 
 ```text
-(paste here)
+ RUN  v3.2.7 /workspaces/se-practice/week-11/app
+
+ ✓ src/explain.test.ts (11 tests) 62ms
+ ✓ src/booking.test.ts (24 tests) 14ms
+
+ Test Files  2 passed (2)
+      Tests  35 passed (35)
+   Start at  07:11:54
+   Duration  752ms (transform 126ms, setup 0ms, collect 147ms, tests 77ms, environment 0ms, prepare 180ms)
 ```
 
 ### 8.4 Ready for demonstration?
