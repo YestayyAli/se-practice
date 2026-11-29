@@ -511,11 +511,13 @@ together. Every test must pass.
 
 ### 8.4 Ready for demonstration?
 
-**Ready:** yes / no
+**Ready:** yes
 
 **What remains unresolved:**
 
 <!-- Write below this line -->
+
+V2 (the fallback is still shown under the Generated heading) and V3 (weak toContain('available') assertions) are confirmed but not fixed this week; V5 stays plausible. Only the mock adapter exists, so a real model's answers have not been tested.
 
 ---
 
