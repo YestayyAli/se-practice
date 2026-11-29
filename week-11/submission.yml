@@ -1,0 +1,68 @@
+# week-11/submission.yml — your declaration for this lab.
+#
+# Facts only. Every explanation goes in lab-report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+
+schema: 1
+week: "11"
+
+student:
+  name: Yestay Ali
+  student_id: 24B030255
+  github: YestayyAli
+
+assistant:
+  tool: GitHub Copilot Chat
+  model: MAI Code 2 Flash (Copilot Auto)
+  environment: copilot
+
+reviewer:
+  tool: Claude (claude.ai chat)
+  model: Claude Haiku 5.5
+  same_model_as_builder: no
+
+project:
+  starting_point: week-10
+  baseline_commit: ae9349d
+  language: ts
+  vitest: 3.2.7
+
+feature:
+  adapter: mock
+  timeout_ms: 800
+  prompt_chosen: C
+
+counts:
+  tests_baseline: 24
+  tests_final: 35
+  cases_run: 9
+  findings_verified: 5
+  findings_confirmed: 4
+
+decision:
+  fixed: [V4, V1]
+  demo_ready: yes
+
+checker:
+  # Numbers from YOUR last run of: python tests/check_feature.py
+  pass: 26
+  fail: 1
+  error: 0
+  commit: ebc8ce9
+  known_fails: []
+
+review_findings:
+  - "V1: explain() rebuilt the input from the current fields, so the page said Available while the explanation said unavailable - confirmed on the page and fixed in App.tsx"
+  - "V4: validOutput accepted 'available' for an unavailable decision - confirmed by a V4 test that failed before the fix in explain.ts"
+  - "V2: the fallback is shown under the Generated explanation heading, so the F5 label is wrong for it - confirmed on the page, not fixed"
+  - "V3: E1, E8 and E9 use toContain('available'), which also matches 'unavailable' - confirmed with a node check, not fixed"
+  - "V5: the reason code may be computed twice in App.tsx and booking.ts - plausible, not shown to disagree"
+
+honesty:
+  changes_reviewed_by_me: yes
+  no_key_in_browser: yes
+  review_was_read_only: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
