@@ -400,9 +400,11 @@ At least **three**; at least **two** `confirmed`. **Category:** `correctness`, `
 
 | ID | Finding (short) | Category | Severity | File | How I verified it | Label | Found by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| V1 | | | | | | | |
-| V2 | | | | | | | |
-| V3 | | | | | | | |
+| V1 | explain() rebuilds the input from the current fields, so after editing the time without re-checking the explanation can say unavailable while the status says Available | correctness | high | `app/src/App.tsx` | on the page: checked a free slot (Available), changed the start to an overlapping time without re-checking, clicked Explain; the status stayed Available and the text said unavailable | confirmed | reviewer |
+| V2 | the fallback is shown under the "Generated explanation (mock)" heading, so the F5 label is wrong for it | correctness | medium | `app/src/App.tsx` | ticked Simulate API failure on the page and saw the fallback under the Generated heading (evidence/explain-fallback.png); explainAvailability returns a plain string with no source | confirmed | reviewer |
+| V3 | tests use toContain('available'), which also matches "unavailable", so E1, E8 and E9 cannot fail on a wrong answer | tests | medium | `app/src/explain.test.ts` | ran node -e "console.log('unavailable'.includes('available'))", it printed true; found toContain('available') in explain.test.ts | confirmed | reviewer |
+| V4 | validOutput accepts an explanation that says "available" when isAvailable is false, if it also contains a negative word | correctness | medium | `app/src/explain.ts` | read the isAvailable false branch of validOutput: it only requires a negative word and never rejects "available"; a V4 test failed before the fix | confirmed | reviewer |
+| V5 | the reason code is computed twice (App.tsx and booking.ts), so they could disagree | maintainability | low | `app/src/App.tsx` | searched App.tsx for availabilityReason and the 1440 minute logic to see whether explain() uses its own computation | plausible | reviewer |
 
 ### 7.4 My own inspection, and the linter
 
@@ -410,6 +412,7 @@ What you checked by hand that the reviewer did not, and which of these findings 
 caught and which it could not:
 
 <!-- Write below this line -->
+By hand I checked what the reviewer could not run: I reproduced V1 on the page, looked at the fallback screenshot for V2, and ran a one-line node check for V3. I also confirmed with grep that no fetch or VITE_ variable is in src/, and compared booking.ts with the baseline to make sure no rule changed. The project has no lint script (npm run lint: missing). ESLint could catch unused code such as the dead catch branch, but it could not catch V1, V3 or V4, because they are about meaning: whether the text agrees with the decision, which needs the contract and not a syntax rule.
 
 ---
 
