@@ -84,6 +84,7 @@ function validOutput(input: ExplainInput, output: unknown): output is ExplainOut
   if (input.isAvailable) {
     if (!/(^|\W)available($|\W)/.test(lower) || /unavailable|not\s+available/.test(lower)) return false;
   } else {
+    if (/\bavailable\b/i.test(text)) return false;
     const negative = /unavailable|not\s+available|blocked|overlap|past|invalid|longer than|120 minutes/.test(lower);
     if (!negative) return false;
   }

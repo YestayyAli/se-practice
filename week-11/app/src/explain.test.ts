@@ -1,5 +1,5 @@
 import { describe, test, expect, vi } from 'vitest';
-import { explainAvailability, mockAdapter, type ExplainInput } from './explain';
+import { explainAvailability, fallbackExplanation, mockAdapter, type ExplainInput } from './explain';
 import { availabilityReason, canBook } from './booking';
 
 const available: ExplainInput = {
@@ -11,6 +11,17 @@ const available: ExplainInput = {
 };
 
 describe('explain availability', () => {
+  test('V4 F2: an unavailable decision rejects a model answer that says available', async () => {
+    const input: ExplainInput = {
+      ...available,
+      isAvailable: false,
+      reasonCode: 'overlap',
+    };
+    const adapter = () => ({ explanation: 'Room A-101 is available, but it overlaps a booking.' });
+
+    await expect(explainAvailability(input, adapter, 100)).resolves.toBe(fallbackExplanation(input));
+  });
+
   test('E1: available slot is explained as available', async () => {
     const request = {
       start: 11 * 60,

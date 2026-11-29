@@ -420,30 +420,84 @@ By hand I checked what the reviewer could not run: I reproduced V1 on the page, 
 
 ### 8.1 The first fix
 
-**Finding:** V?
+**Finding:** V4
 
-**Why it is necessary:**
+**Why it is necessary:** without it a model answer that says the room is available can be shown for an unavailable decision, which breaks F2; the explanation must never contradict canBook.
 
-**What I rejected from the assistant's proposal, and why:**
+**What I rejected from the assistant's proposal, and why:** nothing - the proposal changed only the output check in explain.ts and added the V4 test; the test failed before the fix and passes after it.
 
 The diff (`git diff`):
 
 ```text
-(paste here)
+diff --git a/week-11/app/src/explain.test.ts b/week-11/app/src/explain.test.ts
+index dd6aab9..4e91f87 100644
+--- a/week-11/app/src/explain.test.ts
++++ b/week-11/app/src/explain.test.ts
+@@ -1,5 +1,5 @@
+ import { describe, test, expect, vi } from 'vitest';
+-import { explainAvailability, mockAdapter, type ExplainInput } from './explain';
++import { explainAvailability, fallbackExplanation, mockAdapter, type ExplainInput } from './explain';
+ import { availabilityReason, canBook } from './booking';
+ 
+ const available: ExplainInput = {
+@@ -11,6 +11,17 @@ const available: ExplainInput = {
+ };
+ 
+ describe('explain availability', () => {
++  test('V4 F2: an unavailable decision rejects a model answer that says available', async () => {
++    const input: ExplainInput = {
++      ...available,
++      isAvailable: false,
++      reasonCode: 'overlap',
++    };
++    const adapter = () => ({ explanation: 'Room A-101 is available, but it overlaps a booking.' });
++
++    await expect(explainAvailability(input, adapter, 100)).resolves.toBe(fallbackExplanation(input));
++  });
++
+   test('E1: available slot is explained as available', async () => {
+     const request = {
 ```
 
 ### 8.2 The second fix
 
-**Finding:** V?
+**Finding:** V1
 
-**Why it is necessary:**
+**Why it is necessary:** a student could see Available in the status line and an explanation saying the room is unavailable, which breaks F2 and makes the page contradict the deterministic checker.
 
-**What I rejected from the assistant's proposal, and why:**
+**What I rejected from the assistant's proposal, and why:** nothing - it changed only App.tsx and did not touch the booking rules or explain.ts; I checked the fix on the page by repeating the V1 steps, and the explanation was cleared when I changed the time.
 
 The diff (`git diff`):
 
 ```text
-(paste here)
+diff --git a/week-11/app/src/App.tsx b/week-11/app/src/App.tsx
+index ceef01c..8a6a7a9 100644
+--- a/week-11/app/src/App.tsx
++++ b/week-11/app/src/App.tsx
+@@ -23,7 +23,7 @@ export default function App() {
+   const [start, setStart] = useState('11:00');
+   const [end, setEnd] = useState('12:00');
+   const [endOfDay, setEndOfDay] = useState(false);
+-  const [result, setResult] = useState<boolean | null>(null);
++  const [checkedInput, setCheckedInput] = useState<ExplainInput | null>(null);
+   const [error, setError] = useState('');
+   const [simulateFailure, setSimulateFailure] = useState(false);
+   const [explanation, setExplanation] = useState('');
+@@ -31,47 +31,53 @@ export default function App() {
+ 
+   const room = ROOMS.find(r => r.id === roomId)!;
+ 
++  function clearExplanation() {
++    setExplanation('');
++    setExplanationError('');
++  }
++
+   function check() {
+     const decision = checkAvailability({ start, end, now, endOfDay, blocked, bookings: room.bookings });
+     setError(decision.error);
+-    setResult(decision.result);
++    if (decision.result === null) {
++      setCheckedInput(null);
 ```
 
 ### 8.3 The final run
