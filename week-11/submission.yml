@@ -50,7 +50,7 @@ checker:
   pass: 26
   fail: 1
   error: 0
-  commit: ХЕШ
+  commit: ebc8ce9
   known_fails: []
 
 review_findings:
