@@ -628,7 +628,7 @@ V2 (the fallback is still shown under the Generated heading) and V3 (weak toCont
 Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
 
 | Check | Why it stays |
-| --- | --- |
+| none | the last run of check_feature.py was clean |
 | | |
 
 ---
