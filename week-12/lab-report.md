@@ -18,7 +18,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Code-based stack (language, framework, test runner) | TypeScript, React + Vite, Vitest |
 | Low-code builder | Google Sheets (free Google account) |
 | Assistant (tool) | GitHub Copilot Chat (Agent mode) in Codespaces |
-| Its exact model (with its version, or `not displayed`) | Copilot Fusion ( gpt-6-luna ) |
+| Its exact model (with its version, or `not displayed`) | Copilot Fusion  |
 | Where the code build ran (Bolt.new / my computer / Codespace) | Codespace |
 
 ---
