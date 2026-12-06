@@ -480,10 +480,10 @@ The re-test (the real output, or the T-cases run again and their results):
 
 | Element | For this application |
 | --- | --- |
-| Assets | |
-| Trust boundaries | |
-| Attack surfaces | |
-| Likely misuse | |
+| Assets | the correctness of the final score a teaching assistant records, and the integrity of the late policy rules in logic.js and in the Calculator sheet |
+| Trust boundaries | the user's typed values cross into validation.js (code) and into the input cells B2-B4 (sheet); everything after validation is trusted; the sheet's formulas are editable by whoever has edit rights |
+| Attack surfaces | the three form inputs of index.html, the three input cells of the sheet, the sheet's sharing settings, and the dev server on port 8000 |
+| Likely misuse | typing hostile or odd values (scripts, huge numbers, 1e2, a formula like =1+1) to get a wrong score shown, or someone with edit access changing a sheet formula to give a better score |
 
 ### 7.2 Inspection
 
@@ -491,19 +491,19 @@ The re-test (the real output, or the T-cases run again and their results):
 
 | Area | What I inspected | Result | Evidence |
 | --- | --- | --- | --- |
-| Input / output handling | | | |
-| Injection or XSS | | | |
-| Permissions | | | |
-| Public sharing | | | |
-| Secrets | | | |
+| Input / output handling | validation.js and the sheet's B11-B13 checks; typed -5, 99999999999 and 1e2 into the page; typed =1+1 into the sheet's B3 | issue | code: all three give invalid_input (1e2 only after fix #2); sheet: =1+1 is evaluated as 2 and accepted as a valid score |
+| Injection or XSS | grep for innerHTML, eval and document.write in code/; pasted <script>alert(1)</script> into the Score field and the sheet's B3 | ok | no matches in code/; output.js uses textContent; no alert ran; the sheet shows invalid_input and the text as plain text |
+| Permissions | who can edit the sheet and the code | ok | the sheet is owned by my account only; the code is in my own repository and Codespace |
+| Public sharing | the sheet's sharing dialog and the Codespace port visibility | ok | General access is Restricted (evidence/lowcode-sharing.png); port 8000 is Private in the Ports tab |
+| Secrets | grep -rni for key, token, password and secret in code/; looked at the sheet | ok | no key, token or password anywhere in code/ or in the sheet; the app needs none |
 
 ### 7.3 SAST, DAST and SCA
 
 | Kind | What it is, in my words | What I applied to this project | Result |
 | --- | --- | --- | --- |
-| SAST | | | |
-| DAST | | | |
-| SCA | | | |
+| SAST | Reading the source code while the program is not running, and looking for dangerous places in it| grep for innerHTML, eval( and document.write in code/*.js and index.html, and reading validation.js and logic.js by hand (the review findings #1 and #2) | no dangerous pattern; two logic findings, both fixed |
+| DAST | Running the application with bad input and watching how the program behaves | ran my own page and my own sheet with -5, 99999999999, 1e2, <script>alert(1)</script> and =1+1 | page: all rejected with invalid_input; sheet: =1+1 accepted as 2 (issue) |
+| SCA | Checking the third-party libraries the project uses for known vulnerabilities | read package.json | n/a: the project has no third-party dependencies, so there is nothing to audit |
 
 ### 7.4 Agent tool permissions and prompt-injection exposure
 
