@@ -1,3 +1,5 @@
+import { invalidTimeResult, parseTime, validateDuration } from './validation';
+
 // The availability decision, extracted from App.tsx (Practice #07, Task 1).
 // The conditions are copied from the page unchanged.
 
@@ -59,4 +61,73 @@ export function checkAvailability({ start, end, now, endOfDay, blocked, bookings
     return { result: null, error: 'The end time must be after the start time.' };
   }
   return { result: canBook({ start: s, end: e, now: n, blocked, bookings }), error: '' };
+}
+
+export type ContractBooking = Interval & { id: string };
+export type ContractReasonCode = AvailabilityReason;
+
+export type ContractRequest = {
+  start: string;
+  durationMinutes: number;
+  roomBlocked: boolean;
+  now: string;
+  bookings: ContractBooking[];
+};
+
+export type ContractResult = {
+  isAvailable: boolean;
+  reasonCode: ContractReasonCode;
+  message: string;
+};
+
+const formatContractTime = (minutes: number) =>
+  minutes === 1440 ? '24:00' : `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+
+export function checkContract({
+  start,
+  durationMinutes,
+  roomBlocked,
+  now,
+  bookings,
+}: ContractRequest): ContractResult {
+  const startMinutes = parseTime(start);
+  const nowMinutes = parseTime(now);
+  if (startMinutes === null || nowMinutes === null) {
+    const invalid = invalidTimeResult();
+    return { isAvailable: false, reasonCode: invalid.reasonCode, message: invalid.message };
+  }
+
+  const duration = validateDuration(startMinutes, durationMinutes);
+  if (duration.reasonCode === 'invalid_time') {
+    return { isAvailable: false, reasonCode: duration.reasonCode, message: duration.message };
+  }
+  if (startMinutes <= nowMinutes) {
+    return {
+      isAvailable: false,
+      reasonCode: 'past_time',
+      message: 'Choose a start time later than now.',
+    };
+  }
+  if (duration.reasonCode === 'too_long') {
+    return { isAvailable: false, reasonCode: duration.reasonCode, message: duration.message };
+  }
+  if (roomBlocked) {
+    return { isAvailable: false, reasonCode: 'room_blocked', message: 'Room A-101 is blocked.' };
+  }
+
+  const end = duration.end;
+  for (const booking of bookings) {
+    if (startMinutes < booking.end && end > booking.start) {
+      return {
+        isAvailable: false,
+        reasonCode: 'overlap',
+        message: `Overlaps the booking ${formatContractTime(booking.start)}-${formatContractTime(booking.end)}.`,
+      };
+    }
+  }
+  return {
+    isAvailable: true,
+    reasonCode: 'available',
+    message: `Room A-101 is available ${start}-${formatContractTime(end)}.`,
+  };
 }

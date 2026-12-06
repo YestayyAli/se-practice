@@ -1,35 +1,26 @@
 import { useState } from 'react';
-import { availabilityReason, checkAvailability } from './booking';
+import { checkContract, type ContractBooking, type ContractResult } from './booking';
 import { explainAvailability, mockAdapter, type ExplainInput } from './explain';
+import { parseTime } from './validation';
 
-// Starter for students with no Week 06 project. The availability decision lives INSIDE this
-// component on purpose: Task 1 of Practice #07 is to extract it into src/booking.ts as
-// canBook({ start, end, now, blocked, bookings }) without changing what the page does.
-
-type Interval = { start: number; end: number };
-type Room = { id: string; name: string; blocked: boolean; bookings: Interval[] };
-
-const ROOMS: Room[] = [
-  { id: 'a101', name: 'Room A-101', blocked: false, bookings: [{ start: 600, end: 660 }] },
-  { id: 'b204', name: 'Room B-204', blocked: false, bookings: [] },
+const BOOKINGS: ContractBooking[] = [
+  { id: 'B1', start: 600, end: 660 },
+  { id: 'B2', start: 840, end: 900 },
 ];
 
-const fmt = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const formatTime = (minutes: number) =>
+  minutes === 1440 ? '24:00' : `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 
 export default function App() {
-  const [roomId, setRoomId] = useState('a101');
   const [now, setNow] = useState('09:00');
-  const [blocked, setBlocked] = useState(false);
-  const [start, setStart] = useState('11:00');
-  const [end, setEnd] = useState('12:00');
-  const [endOfDay, setEndOfDay] = useState(false);
+  const [start, setStart] = useState('11:30');
+  const [durationMinutes, setDurationMinutes] = useState(60);
+  const [roomBlocked, setRoomBlocked] = useState(false);
+  const [result, setResult] = useState<ContractResult | null>(null);
   const [checkedInput, setCheckedInput] = useState<ExplainInput | null>(null);
-  const [error, setError] = useState('');
   const [simulateFailure, setSimulateFailure] = useState(false);
   const [explanation, setExplanation] = useState('');
   const [explanationError, setExplanationError] = useState('');
-
-  const room = ROOMS.find(r => r.id === roomId)!;
 
   function clearExplanation() {
     setExplanation('');
@@ -37,31 +28,30 @@ export default function App() {
   }
 
   function check() {
-    const decision = checkAvailability({ start, end, now, endOfDay, blocked, bookings: room.bookings });
-    setError(decision.error);
-    if (decision.result === null) {
+    const decision = checkContract({ start, durationMinutes, roomBlocked, now, bookings: BOOKINGS });
+    setResult(decision);
+    clearExplanation();
+
+    const startMinutes = parseTime(start);
+    const endMinutes = startMinutes === null ? null : startMinutes + durationMinutes;
+    if (
+      startMinutes === null ||
+      endMinutes === null ||
+      !Number.isInteger(durationMinutes) ||
+      durationMinutes <= 0 ||
+      endMinutes > 1440
+    ) {
       setCheckedInput(null);
-    } else {
-      const toMinutes = (value: string) => {
-        const [hours, minutes] = value.split(':').map(Number);
-        return hours * 60 + minutes;
-      };
-      setCheckedInput({
-        roomLabel: room.name,
-        start,
-        end: endOfDay ? '24:00' : end,
-        isAvailable: decision.result,
-        reasonCode: availabilityReason({
-          start: toMinutes(start),
-          end: endOfDay ? 1440 : toMinutes(end),
-          now: toMinutes(now),
-          blocked,
-          bookings: room.bookings,
-        }),
-      });
+      return;
     }
-    setExplanation('');
-    setExplanationError('');
+
+    setCheckedInput({
+      roomLabel: 'Room A-101',
+      start,
+      end: formatTime(endMinutes),
+      isAvailable: decision.isAvailable,
+      reasonCode: decision.reasonCode,
+    });
   }
 
   async function explain() {
@@ -88,22 +78,28 @@ export default function App() {
   return (
     <main className="page">
       <h1>Smart Campus Room Availability</h1>
+      <p>Room A-101</p>
       <div className="row">
-        <label>Room
-          <select value={roomId} onChange={e => { setRoomId(e.target.value); clearExplanation(); }}>
-            {ROOMS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
-          </select>
-        </label>
-        <label>Current time<input type="time" value={now} onChange={e => setNow(e.target.value)} /></label>
+        <label>Current time<input type="time" value={now} onChange={e => { setNow(e.target.value); clearExplanation(); }} /></label>
         <label>Start<input type="time" value={start} onChange={e => { setStart(e.target.value); clearExplanation(); }} /></label>
-        <label>End<input type="time" value={end} disabled={endOfDay} onChange={e => { setEnd(e.target.value); clearExplanation(); }} /></label>
-        <label className="inline"><input type="checkbox" checked={endOfDay} onChange={e => setEndOfDay(e.target.checked)} /> Ends at 24:00</label>
-        <label className="inline"><input type="checkbox" checked={blocked} onChange={e => setBlocked(e.target.checked)} /> Room blocked</label>
+        <label>Duration (minutes)
+          <input
+            type="number"
+            min="1"
+            step="1"
+            value={durationMinutes}
+            onChange={e => { setDurationMinutes(e.target.valueAsNumber); clearExplanation(); }}
+          />
+        </label>
+        <label className="inline"><input type="checkbox" checked={roomBlocked} onChange={e => { setRoomBlocked(e.target.checked); clearExplanation(); }} /> Room blocked</label>
       </div>
       <button onClick={check}>Check availability</button>
-      {error && <p className="error">{error}</p>}
-      {checkedInput !== null && (
-        <p className={`result ${checkedInput.isAvailable ? 'available' : 'unavailable'}`}>{checkedInput.isAvailable ? 'Available' : 'Unavailable'}</p>
+      {result && (
+        <section className={`result ${result.isAvailable ? 'available' : 'unavailable'}`} aria-live="polite">
+          <p>{result.isAvailable ? 'Available' : 'Unavailable'}</p>
+          <p>{result.reasonCode}</p>
+          <p>{result.message}</p>
+        </section>
       )}
       <div className="explain-controls">
         <button onClick={explain}>Explain availability</button>
@@ -117,7 +113,7 @@ export default function App() {
         </section>
       )}
       <h2>Existing bookings</h2>
-      <ul>{room.bookings.length ? room.bookings.map((b, i) => <li key={i}>{fmt(b.start)}–{fmt(b.end)}</li>) : <li>none</li>}</ul>
+      <ul>{BOOKINGS.map(booking => <li key={booking.id}>{booking.id}: {formatTime(booking.start)}-{formatTime(booking.end)}</li>)}</ul>
     </main>
   );
 }
