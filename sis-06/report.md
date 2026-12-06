@@ -155,14 +155,14 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | normal | maxPoints 100, score 80, hoursLate 0 | on_time, finalScore 80 | | | | |
-| T2 | normal | maxPoints 100, score 80, hoursLate 10 | late_penalty, finalScore 72 | | | | |
-| T3 | boundary | maxPoints 100, score 80, hoursLate 24 (last hour of the 10% band) | late_penalty, finalScore 72 | | | | |
-| T4 | boundary | maxPoints 100, score 80, hoursLate 25 (first hour of the 20% band) | late_penalty, finalScore 64 | | | | |
-| T5 | boundary | maxPoints 100, score 80, hoursLate 49 (first hour past 48) | too_late, finalScore 0 | | | | |
-| T6 | invalid | maxPoints 100, score 80, hoursLate 73 (one past the range) | invalid_input, no finalScore, "Enter hours late as a whole number from 0 to 72." | | | | |
-| T7 | repeated | maxPoints 100, score 80, hoursLate 10, Calculate pressed twice | late_penalty, finalScore 72 both times (no double penalty) | | | | |
-| T8 | error | maxPoints 100, score left empty, hoursLate 0 | invalid_input, no finalScore, "Enter a score from 0 to max points." | | | | |
+| T1 | normal | maxPoints 100, score 80, hoursLate 0 | on_time, finalScore 80 | on_time, 80, "Submitted on time: 80 / 100." | PASS | on_time, 80, "Submitted on time: 80 / 100." | PASS |
+| T2 | normal | maxPoints 100, score 80, hoursLate 10 | late_penalty, finalScore 72 | late_penalty, 72, "10 hours late: 10% penalty, 72 / 100." | PASS | late_penalty, 72, "10 hours late: 10% penalty, 72 / 100." | PASS |
+| T3 | boundary | maxPoints 100, score 80, hoursLate 24 (last hour of the 10% band) | late_penalty, finalScore 72 | late_penalty, 72, "24 hours late: 10% penalty, 72 / 100." | PASS | late_penalty, 72, "24 hours late: 10% penalty, 72 / 100." | PASS |
+| T4 | boundary | maxPoints 100, score 80, hoursLate 25 (first hour of the 20% band) | late_penalty, finalScore 64 | late_penalty, 64, "25 hours late: 20% penalty, 64 / 100." | PASS | late_penalty, 64, "25 hours late: 20% penalty, 64 / 100." | PASS |
+| T5 | boundary | maxPoints 100, score 80, hoursLate 49 (first hour past 48) | too_late, finalScore 0 | too_late, 0, "More than 48 hours late: not accepted, 0 / 100." | PASS | too_late, 0, "More than 48 hours late: not accepted, 0 / 100." | PASS |
+| T6 | invalid | maxPoints 100, score 80, hoursLate 73 (one past the range) | invalid_input, no finalScore, "Enter hours late as a whole number from 0 to 72." | invalid_input, empty final score, "Enter hours late as a whole number from 0 to 72." | PASS | invalid_input, B8 empty, "Enter hours late as a whole number from 0 to 72." | PASS |
+| T7 | repeated | maxPoints 100, score 80, hoursLate 10, Calculate pressed twice | late_penalty, finalScore 72 both times (no double penalty) | late_penalty, 72 after the first and the second click | PASS | late_penalty, 72 after typing 10 the first and the second time | PASS |
+| T8 | error | maxPoints 100, score left empty, hoursLate 0 | invalid_input, no finalScore, "Enter a score from 0 to max points." | invalid_input, empty final score, "Enter a score from 0 to max points." | PASS | invalid_input, B8 empty, "Enter a score from 0 to max points." | PASS |
 
 ---
 
