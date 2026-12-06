@@ -77,21 +77,24 @@ The file in `code/` for each part (add the function name if you like: `code/logi
 
 | Part | File in `code/` | What it does |
 | --- | --- | --- |
-| Input validation | | |
-| Core logic | | |
-| User-facing output | | |
+| Input validation | `code/validation.js: validateInput` | checks the three raw form values: whole numbers, maxPoints 1-100, score 0 to maxPoints, hoursLate 0-72; returns the values or the message for the first wrong field |
+| Core logic | `code/logic.js: calculatePenalty` | applies the late policy in order (on_time, 10%, 20%, too_late) and returns finalScore, status and message; stores nothing |
+| User-facing output | `code/output.js: renderResult` | writes the status, final score and message into the page with textContent and clears the old result on invalid input |
 
 ### 3.2 Build and run
 
 The commands, exactly as in `code/README.md`:
 
 ```text
-(paste here)
+cd sis-06/code
+node --test
+python3 -m http.server 8000
 ```
 
 ### 3.3 Demonstration
 
 <!-- Name the screenshot(s) in evidence/ (code-....png) and say what each shows. Write below this line -->
+evidence/code-demo.png shows the page after 100 / 80 / 25: status late_penalty, final score 64 and the message "25 hours late: 20% penalty, 64 / 100.", unchanged after pressing Calculate a second time.
 
 ### 3.4 AI prompts, edits and my own decisions
 
@@ -100,9 +103,9 @@ The commands, exactly as in `code/README.md`:
 
 | # | Kind | What | Why |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | prompt | asked Copilot for validation.js, logic.js, output.js, index.html and node:test tests from the §2.3 contract, with no dependencies | the contract had to be the only source of the rules, and no dependencies means nothing for npm audit to flag |
+| 2 | decision | plain HTML and JavaScript with node --test instead of React and Vitest | the feature is one calculation; a framework would add dependencies and setup time without changing the result |
+| 3 | decision | I checked the band edges in logic.js (=== 0, <= 24, <= 48) and the 0-72 limit in validation.js, and searched output.js for innerHTML before accepting | T1, T3, T4 and T5 sit exactly on those edges, T6 (73) must be stopped by validation, and the output must be plain text |
 
 ---
 
