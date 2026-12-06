@@ -1,8 +1,8 @@
 # SIS #06 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Yestay Ali
+**Group:** practice time 18:00-19:00
+**Date:** 2026-12-07
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,14 +13,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Application (name, and what it does in one line) | |
-| The feature (one line) | |
-| Starting version (`new`, or the commit hash of the unchanged starting version) | |
-| Code-based stack (language, framework) | |
-| Low-code platform and plan | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Environment (OS, browser, editor, runtime versions) | |
+| Application (name, and what it does in one line) | Late Submission Calculator: a teacher's tool that turns a raw assignment score and the hours late into the final score |
+| The feature (one line) | apply the course late-submission policy to one submission and show the final score, a status code and a message |
+| Starting version (`new`, or the commit hash of the unchanged starting version) | new |
+| Code-based stack (language, framework) | plain HTML and JavaScript (ES modules), no framework, no dependencies; tests with node --test |
+| Low-code platform and plan | Google Sheets, free personal Google account |
+| Assistant (tool) | GitHub Copilot Chat (Agent mode) in Codespaces |
+| Exact model (with its version, or `not displayed`) | <заполните, когда Copilot ответит> |
+| Environment (OS, browser, editor, runtime versions) | Windows 11, Google Chrome, VS Code in GitHub Codespaces (Linux), Node v24.22.2, Python Python 3.14.2 |
 
 ---
 
@@ -30,6 +30,11 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 <!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
      and what is out of scope. Write below this line -->
+The user is a teaching assistant who grades assignments for a course with a fixed late-submission policy. Today the assistant applies the policy by hand: looks at how many hours late a submission was, works out the percentage, and rounds the result. This is slow and easy to get wrong near the band edges, for example at exactly 24 or 25 hours late.
+
+The feature is one calculation. The assistant enters the maximum points of the assignment, the raw score the student earned, and the number of whole hours the submission was late. The tool returns the final score, a status code and a short message. On time keeps the full score. One to 24 hours late loses 10 percent, 25 to 48 hours loses 20 percent, and 49 to 72 hours late is not accepted and scores 0. Invalid or missing input is rejected with a message that names the field to fix, and no score is shown.
+
+In scope: one submission at a time, whole hours, fictional scores, the same rules in source code and in a Google Sheet. Out of scope: storing grades, student names or IDs, logins, partial hours, extensions, and any connection to a real grading system.
 
 ### 2.2 Acceptance criteria
 
@@ -38,27 +43,29 @@ and one `failure`.
 
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | A submission 0 hours late shows status on_time and the final score equal to the raw score | normal | enter 100 / 80 / 0 and read the result: on_time, 80 |
+| AC2 | 1-24 hours late shows late_penalty and the score minus 10 percent; 25-48 hours shows late_penalty and minus 20 percent, rounded to a whole number | normal | enter 100 / 80 / 24 (expect 72) and 100 / 80 / 25 (expect 64) |
+| AC3 | 49-72 hours late shows too_late and a final score of 0 | normal | enter 100 / 80 / 49 and read too_late, 0 |
+| AC4 | Hours late outside 0-72 or not a whole number, max points outside 1-100, or a score above max points shows invalid_input, a message naming the field, and no final score | invalid input | enter 100 / 80 / 73 and 100 / 120 / 0 and read the message |
+| AC5 | An empty or non-numeric field shows invalid_input with a message naming that field; the page keeps working and the previous result is cleared | failure | calculate a valid case, then clear the score and calculate again |
+| AC6 | Calculating the same input twice gives the same result: the penalty is never applied twice | normal | enter 100 / 80 / 10, press Calculate twice, read 72 both times |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
+| Inputs (types, allowed ranges) | maxPoints: whole number 1-100; score: whole number 0 to maxPoints; hoursLate: whole number 0-72 |
+| Outputs | finalScore (whole number, or empty when invalid); status: on_time, late_penalty, too_late or invalid_input; message (one sentence) |
+| Rules | in this order: 1) any input empty, not a whole number or out of range, or score above maxPoints: invalid_input; 2) hoursLate = 0: on_time, finalScore = score; 3) 1-24: late_penalty, finalScore = round(score x 0.9); 4) 25-48: late_penalty, finalScore = round(score x 0.8); 5) 49-72: too_late, finalScore = 0. The calculation stores nothing. |
+| Error feedback | "Enter max points as a whole number from 1 to 100." / "Enter a score from 0 to max points." / "Enter hours late as a whole number from 0 to 72." |
 
 Example data, at least three rows:
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | maxPoints 100, score 80, hoursLate 0 | on_time, finalScore 80, "Submitted on time: 80 / 100." |
+| 2 | maxPoints 100, score 80, hoursLate 25 | late_penalty, finalScore 64, "25 hours late: 20% penalty, 64 / 100." |
+| 3 | maxPoints 100, score 80, hoursLate 49 | too_late, finalScore 0, "More than 48 hours late: not accepted, 0 / 100." |
 
 ---
 
@@ -143,14 +150,14 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | maxPoints 100, score 80, hoursLate 0 | on_time, finalScore 80 | | | | |
+| T2 | normal | maxPoints 100, score 80, hoursLate 10 | late_penalty, finalScore 72 | | | | |
+| T3 | boundary | maxPoints 100, score 80, hoursLate 24 (last hour of the 10% band) | late_penalty, finalScore 72 | | | | |
+| T4 | boundary | maxPoints 100, score 80, hoursLate 25 (first hour of the 20% band) | late_penalty, finalScore 64 | | | | |
+| T5 | boundary | maxPoints 100, score 80, hoursLate 49 (first hour past 48) | too_late, finalScore 0 | | | | |
+| T6 | invalid | maxPoints 100, score 80, hoursLate 73 (one past the range) | invalid_input, no finalScore, "Enter hours late as a whole number from 0 to 72." | | | | |
+| T7 | repeated | maxPoints 100, score 80, hoursLate 10, Calculate pressed twice | late_penalty, finalScore 72 both times (no double penalty) | | | | |
+| T8 | error | maxPoints 100, score left empty, hoursLate 0 | invalid_input, no finalScore, "Enter a score from 0 to max points." | | | | |
 
 ---
 
