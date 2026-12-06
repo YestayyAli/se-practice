@@ -494,7 +494,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L7 | the minutes in §7.1 were partly reconstructed |
 
 ---
 
