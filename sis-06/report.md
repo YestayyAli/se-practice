@@ -115,10 +115,10 @@ evidence/code-demo.png shows the page after 100 / 80 / 25: status late_penalty, 
 
 | | |
 | --- | --- |
-| Platform | |
-| Plan (`free` and its name) | |
-| Built-in AI used? (`no` / `yes`: what it generated) | |
-| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | |
+| Platform | Google Sheets (a spreadsheet with formulas, no form) |
+| Plan (`free` and its name) | free personal Google account |
+| Built-in AI used? (`no` / `yes`: what it generated) | no |
+| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | `lowcode/late-penalty.xlsx`: the Calculator and Examples sheets with every formula |
 
 ### 4.2 Configuration
 
@@ -126,22 +126,24 @@ How each part of the contract (§2.3) is configured in the builder.
 
 | Part | How I configured it |
 | --- | --- |
-| Inputs | |
-| Rules | |
-| Outputs | |
-| Sample data | |
-| Expressions | |
+| Inputs | Calculator!B2 maxPoints, B3 score, B4 hoursLate: plain number cells, typed by the user |
+| Rules | B11-B13 check each input (whole number and range, score not above maxPoints); B7 applies the contract order: invalid_input, then on_time (0), late_penalty (1-48), too_late (49-72) |
+| Outputs | B7 status, B8 finalScore (empty when invalid), B9 message |
+| Sample data | the Examples sheet: the three example rows of §2.3 with the expected result |
+| Expressions | B11 `=IF(ISNUMBER(B2),AND(B2=INT(B2),B2>=1,B2<=100),FALSE)`; B12 `=IF(AND(ISNUMBER(B3),B11),AND(B3=INT(B3),B3>=0,B3<=B2),FALSE)`; B13 `=IF(ISNUMBER(B4),AND(B4=INT(B4),B4>=0,B4<=72),FALSE)`; B7 `=IF(NOT(B11),"invalid_input",IF(NOT(B12),"invalid_input",IF(NOT(B13),"invalid_input",IF(B4=0,"on_time",IF(B4<=48,"late_penalty","too_late")))))`; B8 `=IF(B7="invalid_input","",IF(B7="on_time",B3,IF(B7="too_late",0,IF(B4<=24,ROUND(B3*0.9),ROUND(B3*0.8)))))`; B9 builds the message from B7 (full formula in the export) |
 
 ### 4.3 Restrictions and workarounds
 
 | Restriction | Workaround |
 | --- | --- |
-| | |
+| no Calculate button without Apps Script | the formulas recalculate as soon as an input cell changes; for T7 I typed the same input a second time |
+| no input types: a cell accepts any text or a formula | B11-B13 treat anything that is not a whole number in range as invalid_input |
 
 ### 4.4 Incomplete, mocked or simulated
 
 <!-- Everything in the low-code version that is incomplete, mocked or simulated, clearly labelled.
      "None" only if it is true. Write below this line -->
+     Nothing in the low-code decision is simulated: B7-B9 are computed by the formulas from the input cells. The Examples sheet is static reference data (the §2.3 rows), not results; the real results are always read from the Calculator sheet.
 
 ---
 
