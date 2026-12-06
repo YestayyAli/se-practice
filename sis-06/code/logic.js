@@ -1,4 +1,12 @@
 export function calculatePenalty({ maxPoints, score, hoursLate }) {
+  if (hoursLate < 0 || hoursLate > 72) {
+    return {
+      finalScore: null,
+      status: "invalid_input",
+      message: "Enter hours late as a whole number from 0 to 72.",
+    };
+  }
+
   if (hoursLate === 0) {
     return {
       finalScore: score,

@@ -409,18 +409,67 @@ The re-test (the real output, or the T-cases run again and their results):
 
 **Finding:** #?
 
-**What I changed, and why:**
+**What I changed, and why:** calculatePenalty in logic.js now returns invalid_input for hoursLate below 0 or above 72 instead of treating it as late, so the logic is safe even if it is called without validation; I added a test that failed before the fix.
 
 The diff (`git diff`), or `not feasible` and why:
 
 ```text
-(paste here)
+diff --git a/sis-06/code/logic.js b/sis-06/code/logic.js
+index 35d76f8..cc6c819 100644
+--- a/sis-06/code/logic.js
++++ b/sis-06/code/logic.js
+@@ -1,4 +1,12 @@
+ export function calculatePenalty({ maxPoints, score, hoursLate }) {
++  if (hoursLate < 0 || hoursLate > 72) {
++    return {
++      finalScore: null,
++      status: "invalid_input",
++      message: "Enter hours late as a whole number from 0 to 72.",
++    };
++  }
++
+   if (hoursLate === 0) {
+     return {
+       finalScore: score,
+diff --git a/sis-06/code/logic.test.js b/sis-06/code/logic.test.js
+index 7a0ddba..f91147c 100644
+--- a/sis-06/code/logic.test.js
++++ b/sis-06/code/logic.test.js
+@@ -83,3 +83,10 @@ test("F2: maxPoints 1e2 is rejected as not a whole number", () => {
+     message: "Enter max points as a whole number from 1 to 100.",
+   });
+ });
++
++test("F1: calculatePenalty rejects negative hoursLate", () => {
++  const result = calculatePenalty({ maxPoints: 100, score: 80, hoursLate: -5 });
++
++  assert.equal(result.status, "invalid_input");
++  assert.equal(result.finalScore, null);
++});
+
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+✔ T1 on time keeps the score (3.005899ms)
+✔ T2 ten hours late applies the 10% penalty (0.2031ms)
+✔ T3 24 hours late stays in the 10% band (0.174936ms)
+✔ T4 25 hours late starts the 20% band (0.219009ms)
+✔ T5 49 hours late is not accepted (0.238415ms)
+✔ T6 hoursLate 73 is invalid (0.194242ms)
+✔ T7 calculating the same input twice gives the same result (0.25704ms)
+✔ T8 an empty score is invalid with the score message (0.224549ms)
+✔ F2: maxPoints 1e2 is rejected as not a whole number (0.303607ms)
+✔ F1: calculatePenalty rejects negative hoursLate (0.398935ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.057156
 ```
 
 ---

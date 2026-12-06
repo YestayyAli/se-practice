@@ -83,3 +83,10 @@ test("F2: maxPoints 1e2 is rejected as not a whole number", () => {
     message: "Enter max points as a whole number from 1 to 100.",
   });
 });
+
+test("F1: calculatePenalty rejects negative hoursLate", () => {
+  const result = calculatePenalty({ maxPoints: 100, score: 80, hoursLate: -5 });
+
+  assert.equal(result.status, "invalid_input");
+  assert.equal(result.finalScore, null);
+});
