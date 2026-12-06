@@ -5,11 +5,7 @@ const messages = {
 };
 
 function isWholeNumber(raw) {
-  return (
-    typeof raw === "string" &&
-    raw.trim() !== "" &&
-    Number.isInteger(Number(raw))
-  );
+  return typeof raw === "string" && /^\s*\d+\s*$/.test(raw);
 }
 
 export function validateInput(raw) {

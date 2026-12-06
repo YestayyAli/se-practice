@@ -76,3 +76,10 @@ test("T8 an empty score is invalid with the score message", () => {
     message: "Enter a score from 0 to max points.",
   });
 });
+
+test("F2: maxPoints 1e2 is rejected as not a whole number", () => {
+  assert.deepEqual(validateInput({ maxPoints: "1e2", score: "80", hoursLate: "0" }), {
+    ok: false,
+    message: "Enter max points as a whole number from 1 to 100.",
+  });
+});
