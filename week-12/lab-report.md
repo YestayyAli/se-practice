@@ -315,14 +315,14 @@ Nothing in the low-code decision is simulated: B8-B10 are computed by the formul
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 min | Available · `available` | | | | |
-| T2 | 10:30, 60 min | Unavailable · `overlap` | | | | |
-| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | | | | |
-| T4 | 11:30, 0 min | validation error · `invalid_time` | | | | |
-| T5 | 11:30, 121 min | validation error · `too_long` | | | | |
-| T6 | 08:00, 30 min | validation error · `past_time` | | | | |
-| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` | | | | |
-| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | | | | |
+| T1 | 11:30, 60 min | Available · `available` | Available · available · "Room A-101 is available 11:30-12:30." | PASS | TRUE · available · "Room A-101 is available 11:30-12:30." | PASS |
+| T2 | 10:30, 60 min | Unavailable · `overlap` | Unavailable · overlap · "Overlaps the booking 10:00-11:00." | PASS | FALSE · overlap · "Overlaps the booking 10:00-11:00." | PASS |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | Unavailable · room_blocked · "Room A-101 is blocked." | PASS | FALSE · room_blocked · "Room A-101 is blocked." | PASS |
+| T4 | 11:30, 0 min | validation error · `invalid_time` | Unavailable · invalid_time · "Enter a duration from 1 to 120 minutes." | PASS | FALSE · invalid_time · "Enter a duration from 1 to 120 minutes." | PASS |
+| T5 | 11:30, 121 min | validation error · `too_long` | Unavailable · too_long · "A booking can last at most 120 minutes." | PASS | FALSE · too_long · "A booking can last at most 120 minutes." | PASS |
+| T6 | 08:00, 30 min | validation error · `past_time` | Unavailable · past_time · "Choose a start time later than now." | PASS | FALSE · past_time · "Choose a start time later than now." | PASS |
+| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` | Available · available · "Room A-101 is available 13:00-14:00." | PASS | TRUE · available · "Room A-101 is available 13:00-14:00." | PASS |
+| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | Existing bookings still 10:00-11:00 and 14:00-15:00 · unchanged | PASS | the Bookings sheet still has only B1 and B2 with the same times · unchanged | PASS |
 
 ---
 
@@ -334,25 +334,25 @@ Whole minutes, timed as you went.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | 18:18 | 18:53 |
+| Implementation | 18:54 | 19:09 |
+| Debugging | 0 | 0 |
+| Testing | 20:21 | 20:28 |
 
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | | |
-| Unresolved defects (a number) | | |
+| Acceptance tests passed (`N/8`, as in §6) | 8/8 | 8/8 |
+| Unresolved defects (a number) | 0 | 0 |
 
 ### 7.3 Review, export and version control
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | | |
-| How it is exported | | |
-| How it is version-controlled | | |
+| How a change is reviewed | a git diff and a pull request on GitHub, plus the Vitest suite (43 tests) run before each commit | by opening the sheet and reading the formulas cell by cell; Google keeps a version history, but there is no diff or pull request |
+| How it is exported | it is already plain source files in the repository (week-12/app) | File > Download > Microsoft Excel (.xlsx), copied by hand into week-12/lowcode/ |
+| How it is version-controlled | git commits on the week-12 branch | only Google's own version history inside the sheet; the .xlsx in git is a manual snapshot |
 
 ### 7.4 Measured or impression
 
@@ -360,8 +360,9 @@ Whole minutes, timed as you went.
 
 | Statement | Kind |
 | --- | --- |
-| | |
-| | |
+| Both builds passed 8/8 of T1-T8 with the same reason codes. | measured |
+| Implementation took 5 minutes in code and 19 minutes in Google Sheets. | measured |
+| The nested IF formula in the sheet is harder to read and change than checkContract in booking.ts. | impression |
 
 ---
 
