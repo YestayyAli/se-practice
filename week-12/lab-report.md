@@ -334,10 +334,10 @@ Whole minutes, timed as you went.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | 18:18 | 18:53 |
-| Implementation | 18:54 | 19:09 |
+| Setup | 35 | 22 |
+| Implementation | 5 | 19 |
 | Debugging | 0 | 0 |
-| Testing | 20:21 | 20:28 |
+| Testing | 7 | 3 |
 
 ### 7.2 Results
 
@@ -372,14 +372,14 @@ Whole minutes, timed as you went.
 
 | Area | What I inspected or tried | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- | --- |
-| Input validation and output handling | | | | |
-| Permissions and public sharing | | | | |
-| Secrets | | | | |
-| Connector access | | | | |
-| Dependency and platform updates (SCA) | | | | |
-| Safe manual runtime checks (DAST) | | | | |
+| Input validation and output handling | typed abc, -5 and <img src=x onerror=alert(1)> as the duration; searched App.tsx for innerHTML | ok | ok | code: the number field does not accept letters and -5 gives invalid_time; the message is rendered as React text, no innerHTML or dangerouslySetInnerHTML; sheet: all three inputs give invalid_time in B9 and the text is shown as plain text, no HTML is run |
+| Permissions and public sharing | Google Sheets "Share" dialog; the code build runs only in my Codespace | ok | ok | sheet: General access is Restricted, only my account (evidence/lowcode-sharing.png); code: the forwarded port 5173 is private to my GitHub account |
+| Secrets | searched src/ for key, token, VITE_; looked at the sheet and the screenshots | ok | ok | no key, token or password in app/src, in the sheet or in any screenshot |
+| Connector access | listed the data sources of each build | n/a | n/a | neither build connects to any data source: the bookings are a constant in booking.ts and two rows in the Bookings sheet |
+| Dependency and platform updates (SCA) | ran npm audit in week-12/app; checked who patches Google Sheets | issue | ok | npm audit: 5 vulnerabilities (2 moderate, 1 high, 2 critical) in vitest, @vitest/mocker, tinypool, vite and esbuild. They are development tools (test runner and dev server), not shipped in the page, but the esbuild issue lets other websites read the dev server. The fix is `npm audit fix --force`, a breaking upgrade to vitest 5 and vite 8, so I did not run it unreviewed. Google patches Sheets; I cannot audit or pin its version |
+| Safe manual runtime checks (DAST) | the hostile inputs above, typed into my own running page and my own sheet only | ok | ok | no script ran, no error page; every hostile input gave invalid_time |
 
-**Only my own builds and my own account were tested:** yes / no
+**Only my own builds and my own account were tested:** yes
 
 ---
 
@@ -392,25 +392,83 @@ implementation + debugging from §7.1, in minutes.
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | | | |
-| Build and repair time | | | |
-| Customization | | | |
-| Security controls | | | |
-| Versioning / portability | | | |
-| Ongoing cost | | | |
+| Functional tests | 8/8 | 8/8 | §6, T1-T8 on both builds |
+| Build and repair time | 5 min | 19 min | §7.1, implementation + debugging |
+| Customization | high: any rule, layout or test can be changed in code | limited: formulas only, no button without a script | §5.3 |
+| Security controls | plain-text output, git review; npm audit: 5 known vulnerabilities in dev tools, not fixed | Google sharing settings (Restricted); patches are Google's and cannot be audited | §8 |
+| Versioning / portability | git diff, pull request, plain source files that run anywhere with Node | Google version history only; .xlsx export by hand | §7.3 |
+| Ongoing cost | free (GitHub Codespaces free hours) | free personal Google account | §5.1 |
 
 ### 9.2 The comparison prompt and the answer
 
 What you sent, exactly (the deck's prompt, then what you attached or pasted):
 
 ```text
-(paste here)
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.Attached: lab-report.md sections 3, 6, 7 and 8, pasted as text.
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+## Bottom line
+
+On the evidence in the report, both builds pass the same eight cases with the same reason codes, so they are equally correct for the cases tested. The comparison is weaker than the tables suggest. It rests on one person, one run, hand-timed phases, and eight cases. Several rows are true by construction or are marked "ok" without a check. The code build has stronger regression testing and change review. The low-code build was faster in this one timed run. Neither build has a cost figure, and neither has been run the way students would run it.
+
+## Correctness
+
+- **Boundaries are untested.** Missing cases: exactly 120 minutes; start exactly at 09:00 (should give `past_time`); end exactly at 24:00 (e.g. 23:30 + 60); non-whole minutes such as 1.5; a start just before B1 that overlaps it (09:30 + 60); a booking that fully contains B1. *Verify:* add these rows to the T-table and record the observed output from both builds.
+- **The past-midnight message is misleading.** SC2 maps an end after 24:00 to `invalid_time`, whose message is "Enter a duration from 1 to 120 minutes." A 23:30 start with 60 minutes has a valid duration, so the student is told to fix the wrong field. *Verify:* run 23:30 / 60 in both builds and read the message.
+- **Blank inputs are untested.** In Sheets a blank cell reads as 0, so a blank start may compare as 00:00 and return `past_time`. An empty time input in the browser may produce no value at all. *Verify:* blank each input in turn and record `reasonCode`.
+- **Precedence is undefined.** The excerpt does not order the codes when two apply, such as blocked plus overlapping, or a 0-minute duration plus a past start. *Verify:* the README's rule order, plus a test with blocked and overlapping inputs together.
+- **"Future" is measured against a typed value.** Both builds compare `start` with a `now` field the user enters. Unless the requirement names the system clock as the reference, a student can enter any `now`. *Verify:* the requirement text; in the code build, set `now` to 00:00 and book 08:00.
+- **Exact-boundary arithmetic in the sheet is unproven.** End times are computed as fractions of a day, and COUNTIFS criteria are built by joining text to a number. Both can misbehave at exact equality, or under a comma decimal separator. T7 passing one exact case does not rule this out. *Verify:* a minute-by-minute sweep around B1 and B2, and the same file opened under a comma-decimal locale.
+- **T8 cannot fail.** The code bookings are a constant array, and the sheet has no write path. *Verify:* a test that exercises a path that could actually change state, or drop T8 from the claims.
+
+## Maintainability
+
+- **Code:** 43 Vitest tests, reviewed through diffs. The report does not map those tests to SC1–SC6 or T1–T8. *Verify:* the test names grouped by criterion, and CI logs.
+- **Sheet:** no automated regression. Any formula edit means re-running eight checks by hand, and anyone with edit rights can change B8:B10 with no diff. *Verify:* a Protected sheets and ranges screenshot, and a version-history entry after a deliberate formula edit.
+- **Readability** is an impression, not a measurement. *Verify:* time the same change (for example, adding a seventh reason code) in both builds.
+
+## Portability
+
+- **Code:** tested as a dev server on port 5173 inside a Codespace. Students would need that server running. The production build was not checked. *Verify:* `npm run build` and `npm run preview` in a clean clone.
+- **Sheet:** the `.xlsx` in git is a manual snapshot, and recalculation of IFS and COUNTIFS in Excel or LibreOffice was not checked. *Verify:* open the `.xlsx` in a second spreadsheet app, recalculate, and compare B8:B10 for T1–T8.
+- **Drift:** the committed file can diverge from the live sheet. *Verify:* compare the committed values with the live sheet after each change.
+
+## Cost
+
+The report has no cost section. Not measured: Codespace compute and storage, the Google account type, and maintenance time per change. *Verify:* Codespaces usage on the GitHub billing page, the Google account plan, and maintenance minutes logged per change.
+
+## Security
+
+- **Code, dependencies:** npm audit reports 5 findings (2 critical) in dev tools. The report marks this "issue", but §7.2 says 0 unresolved defects. *Verify:* `npm audit --json` advisory IDs; `npm ls vitest vite esbuild` to confirm they are dev-only; a search of the production build output for these packages. The dev-server finding matters only while port 5173 is reachable, so check that the port is Private in the Ports panel and that a page on another origin cannot read it.
+- **Low-code, dependencies:** marked "ok", while the same row says the platform cannot be audited. This should read "unverified".
+- **Low-code, injection:** the HTML test shows Sheets does not execute the input. That is platform behaviour, not a control the builder added. The real risks are formula injection and unauthorised edits. *Verify:* type `=1+1` into the duration cell and see whether it is evaluated; check protected ranges on B8:B10; check whether any input is pasted into formula cells.
+- **Exported file in git:** the `.xlsx` may carry author and last-modified-by metadata, and hidden sheets. *Verify:* inspect `docProps/core.xml` and the sheet list before committing.
+- **Secrets scan** covered only `src/`. *Verify:* a scan of the full git history and of `.devcontainer` and environment configuration.
+- **Sharing** is a point-in-time screenshot. *Verify:* a dated share-dialog screenshot with the list of editors.
+
+## Unsupported assumptions
+
+1. Every T1–T8 observation came from running the builds. There are no logs for every row.
+2. The timing reflects the builds. One person timed by hand, familiar with both tools, is a confound. Five minutes of implementation and seven of testing cannot have produced a 43-test suite unless the tests were written earlier. *Verify:* git timestamps on the test files.
+3. Zero debugging time in both builds. *Verify:* commit history or notes.
+4. Dev-only packages are not shipped. *Verify:* build output.
+5. Google Sheets keeps its function behaviour stable over time.
+6. The README rules match the excerpt, including precedence and the 24:00 rule. The README was not provided.
+
+## Inconsistencies to fix before using the report
+
+- §3.2 and §3.3 call the sheet formula an IFS; §7.4 calls it a nested IF.
+- §7.2 reports 0 unresolved defects for the code build, while §8 marks the same build "issue".
+- §8 marks the low-code dependency row "ok" while saying the platform cannot be audited.
+- §7.4 says both builds have "the same reason codes". That is true only for the eight tested cases, and the report should say so.
+- No row uses SIMULATED or NOT RUN, which implies every case was executed. Attach evidence per row.
+
+## Verdict
+
+On the cases tested, the two builds are equivalent. The code build has better evidence for correctness over time, because its tests are repeatable and its changes are reviewable. The low-code build was faster to set up in this single run, but its edits are unreviewed, its runtime depends on Google, and its security "ok" rests on platform behaviour that was not tested. Neither should be called secure or cheap on this evidence. Before choosing, add the boundary and blank-input cases to both builds, re-run them with logs, and add cost and production-run evidence.
 ```
 
 ### 9.3 Its claims, checked
@@ -419,15 +477,16 @@ The answer, unedited:
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
-
+| "A 23:30 start with 60 minutes has a valid duration, so the student is told to fix the wrong field." | I entered start 23:30 and duration 60 on the page and in the sheet: both gave invalid_time with "Enter a duration from 1 to 120 minutes.", although 60 is a valid duration and the real problem is the end after 24:00. | confirmed |
+| "Type =1+1 into the duration cell and see whether it is evaluated." (formula injection in the sheet) | I typed =1+1 into Check!B3 with B4 = no: the sheet evaluated it, B3 showed 2, endMin became 692 and B9 gave available, so a formula typed into an input cell is run, not rejected. | confirmed |
+| "§7.2 reports 0 unresolved defects for the code build, while §8 marks the same build issue." | I compared my own report: §7.2 says 0 unresolved defects for the code build, while the SCA row in §8 marks it issue with 5 npm audit vulnerabilities. | confirmed |
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** code-based
 
 <!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
+
+I recommend the code-based build. Both builds passed 8/8 of T1-T8, so the tests gave the same result. The code build wins on security: npm audit shows its 5 known vulnerabilities, so I can see them and fix them, while in Google Sheets I cannot check anything myself. It also has repeatable tests: 43 Vitest tests run with one command, so I do not have to re-check every case by hand after a change. Its weakness is that it needs a Codespace with Node, while the sheet only needs a browser.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -450,3 +509,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      took 34 minutes against 6." -->
 
 <!-- Write your reflection below this line -->
+Copilot wrote checkContract, validation.ts and the tests T1-T8 in contract.test.ts. Claude compared the two builds. The AI did not pay attention to T8: in the code it cannot fail, because the bookings are a constant. I ran T1-T7 by hand on the page and in the sheet. I also typed =1+1 into the duration cell of the sheet, and the sheet calculated it as 2 minutes instead of rejecting it. I understood that 8/8 passing tests do not mean that the two builds are equally reliable.
