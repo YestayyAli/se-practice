@@ -275,22 +275,22 @@ Implemented the availability contract using fictional Room A-101 data. Added tim
 
 | | |
 | --- | --- |
-| Builder | |
-| Plan (must be a free one: say so) | |
-| Built-in AI used (`no`, or `yes` and for what) | |
-| Export (what is in `lowcode/`) | |
+| Builder | Google Sheets (a spreadsheet with formulas, no form) |
+| Plan (must be a free one: say so) | free personal Google account, no paid plan |
+| Built-in AI used (`no`, or `yes` and for what) | no |
+| Export (what is in `lowcode/`) | `lowcode/smart-campus-a101.xlsx`: the Check and Bookings sheets with every formula, downloaded with File > Download > Microsoft Excel |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | |
-| Duration control | |
-| Room-status control | |
-| Current-time control | |
-| Bookings data (where B1 and B2 live) | |
-| Availability workflow (the rules, in order) | |
-| Expressions or scripts (paste each one) | |
+| Start-time control | Check!B2, a time cell (HH:MM) |
+| Duration control | Check!B3, a number cell (minutes) |
+| Room-status control | Check!B4, a dropdown yes / no (data validation) |
+| Current-time control | Check!B5, a time cell set to 09:00 |
+| Bookings data (where B1 and B2 live) | the Bookings sheet, rows 2-3: B1 10:00-11:00 and B2 14:00-15:00, with minutes in D and E; formulas only read it, so a check never adds a row |
+| Availability workflow (the rules, in order) | Check!B9 is one nested IF: invalid_time (not a number, 0 or less, not whole, end after 24:00), past_time (start not after now), too_long (more than 120), room_blocked (B4 = yes), overlap (SUMPRODUCT of start < booking end and end > booking start), otherwise available; B8 = isAvailable, B10 = message |
+| Expressions or scripts (paste each one) | B12 `=IF(ISNUMBER(B2),ROUND(B2*1440),"")`; B13 `=IF(AND(ISNUMBER(B2),ISNUMBER(B3)),B12+B3,"")`; B14 `=ROUND(B5*1440)`; B8 `=B9="available"`; B9 `=IF(OR(NOT(ISNUMBER(B2)),NOT(ISNUMBER(B3))),"invalid_time",IF(OR(B3<=0,B3<>INT(B3),B13>1440),"invalid_time",IF(B12<=B14,"past_time",IF(B3>120,"too_long",IF(B4="yes","room_blocked",IF(SUMPRODUCT((Bookings!D2:D3<B13)*(Bookings!E2:E3>B12))>0,"overlap","available"))))))`; B10 builds the message from B9 (full formula in the export) |
 
 ### 5.3 What the builder cannot implement
 
@@ -299,11 +299,12 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | Requirement | What I did instead |
 | --- | --- |
-| | |
-
+| a "Check availability" button that runs the check on demand | a sheet has no button without a script; the formulas recalculate as soon as an input cell changes, so the decision is always shown for the current inputs |
+| type checks on the inputs (a time field, a whole-number field) | the cells accept any text; the B9 formula treats anything that is not a number as invalid_time, so `abc` or `-5` gives invalid_time instead of an error |
 ### 5.4 Incomplete, mocked or simulated
 
 <!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
+Nothing in the low-code decision is simulated: B8-B10 are computed by the formulas from the input cells and the Bookings sheet. The only fixed value is the current time, typed as 09:00 in Check!B5 instead of the real clock, as the contract asks. There is no booking action: the sheet only checks, it never saves a request.
 
 ---
 
