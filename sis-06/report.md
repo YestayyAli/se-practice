@@ -518,10 +518,10 @@ The re-test (the real output, or the T-cases run again and their results):
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | 7 | 6 |
+| Implementation | 16 | 15 |
+| Debugging | 0 | 5 |
+| Testing | 6 | 7 |
 
 ### 8.2 Comparison matrix
 
@@ -529,18 +529,20 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Test pass count | | | |
-| Customization | | | |
-| Maintainability | | | |
-| Security controls | | | |
-| Portability / versioning | | | |
-| Cost | | | |
+| Test pass count | 8/8 | 8/8 | §5, T1-T8 on both builds |
+| Customization | any rule, message or layout can be changed; two review fixes were added as code and tests | limited to formulas in cells; no button without Apps Script | §3.4, §4.3, §6.3-6.4 |
+| Maintainability | rules split into validation.js, logic.js and output.js; 10 automated tests run with node --test | all rules sit in six nested formulas in B7-B13; every change is re-checked by hand | §3.1, §4.2 |
+| Security controls | input validated and output written with textContent; review fixes #1 and #2; no dependencies | sharing Restricted; but a formula like =1+1 typed into an input cell is evaluated and accepted | §6.2, §7.2 |
+| Portability / versioning | plain files in git with diffs and commits; runs anywhere with a browser and Node | Google's version history only; the .xlsx in lowcode/ is a manual export | §3.2, §4.1 |
+| Cost | free: GitHub Codespaces free hours, no paid tools | free personal Google account | §1, §4.1 |
 
 ### 8.3 My selection
 
-**Selected:** code-based / low-code
+**Selected:** low-code
 
 <!-- At least 40 words: why, for THIS feature, from the evidence above. Write below this line -->
+
+I select the low-code build. Both versions passed all 8 test cases. The spreadsheet is more practical for this featurе: it works in any browser without Node, npm or a server, and anyone can read its rules in the cells. It was not faster, though: 33 minutes in total against 29 for the code. It also has weaknesses: the formula =1+1 typed into an input cell was calculated as 2 and accepted, and there are no automated tests.
 
 ---
 
