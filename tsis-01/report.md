@@ -1,8 +1,8 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Yestay Ali
+**Group:** practice time 18:00-19:00
+**Date:** 2026-12-11
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -112,7 +112,7 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | | | | |
+| CP1 Requirements | 2026-12-11 | adb503a | | First version of sections 1–3: baseline, 10 FR, 7 NFR, 6 user stories with acceptance criteria, backlog in two iterations, content inventory, personal details, privacy risks and contact method |
 | CP2 Design | | | | |
 | CP3 Prototype | | | | |
 | CP4 Quality | | | | |
@@ -162,11 +162,11 @@ language version exists (`n/a` for an image without text).
 
 | Risk | What could go wrong on my site | What I did about it |
 | --- | --- | --- |
-| Oversharing | | |
-| Copyright | | |
-| False claims | | |
-| Bias in generated text | | |
-| Account security | | |
+| Oversharing | My GitHub profile link leads to the public se-practice repository, where a file contains my student ID | I kept the GitHub link for now, added no links to the projects, and recorded this risk; I can remove the link later |
+| Copyright | Images or texts from other people could be used without permission | The site has no photos and no images from other people; all texts are my own |
+| False claims | The AI could invent an award or a project; my projects could look like I wrote all the code alone | I list only my real achievements; projects are described as course projects made with an AI assistant; no university in Germany is named |
+| Bias in generated text | Machine translation or AI text could be wrong or one-sided, especially in Kazakh | I review every translation myself before publishing |
+| Account security | Passwords for InfinityFree or GitHub could end up in the repository | No passwords or keys are committed |
 
 ### 3.4 Contact method
 
