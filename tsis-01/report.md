@@ -113,7 +113,7 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | adb503a | | First version of sections 1–3: baseline, 10 FR, 7 NFR, 6 user stories with acceptance criteria, backlog in two iterations, content inventory, personal details, privacy risks and contact method |
-| CP2 Design | | | | |
+| CP2 Design | 2026-12-11 |53d54f7 | | Section 4: sitemap, desktop and mobile wireframes, use-case and component diagrams in PlantUML, architecture with the language switch, two design decisions |
 | CP3 Prototype | | | | |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
