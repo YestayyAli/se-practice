@@ -1,0 +1,24 @@
+@startuml components
+' Structure: the files of the site and how they work together in the browser
+skinparam componentStyle rectangle
+
+node "InfinityFree hosting (HTTPS)\n/htdocs" as Host {
+  component "index.html\n(semantic layout, sections,\nelements with data-i18n keys)" as HTML
+  component "css/styles.css\n(layout, mobile menu,\nmedia query for 360 px)" as CSS
+  component "js/translations.js\n(all texts: kk, ru, en\nin one object)" as TR
+  component "js/main.js\n(language switch,\nhamburger menu)" as JS
+}
+
+node "Visitor's browser" as Browser {
+  component "Page (DOM)" as DOM
+  database "localStorage\n(key: lang)" as LS
+}
+
+HTML --> CSS : links
+HTML --> TR : loads
+HTML --> JS : loads
+JS --> TR : reads texts by key
+JS --> DOM : replaces texts,\nsets <html lang>, <title>
+JS --> LS : saves / reads\nthe chosen language
+Browser --> Host : HTTPS request
+@enduml

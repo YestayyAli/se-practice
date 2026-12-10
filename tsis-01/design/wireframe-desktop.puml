@@ -1,0 +1,30 @@
+@startsalt wireframe-desktop
+' Desktop wireframe, about 1280 px wide (low fidelity)
+{+
+  { Yestay Ali | [About] | [Education] | [Subjects] | [Projects] | [Achievements] | [Plans] | [Contacts] | ^RU^ [KK] [RU] [EN] }
+  ==
+  { "About me" }
+  { Short introduction: 3rd-year student at KBTU, Computer technologies and software }
+  ..
+  { "Education" }
+  { KBTU, major and year | Secondary Technical Gymnasium }
+  ..
+  { "Completed subjects" }
+  { [Programming Principles 1] | [Databases] | [Algorithms and Data Structures] | [Web Development] }
+  { [ ... 13 subject cards in a grid ... ] }
+  ..
+  { "Projects" }
+  { [Project card 1] | [Project card 2] | [Project card 3] | [Project card 4] | [Project card 5] }
+  ..
+  { "Achievements and hobbies" }
+  { Olympiad, chess | Horse riding, golf, games }
+  ..
+  { "Future plans" }
+  { Master's degree in Germany }
+  ..
+  { "Contacts" }
+  { [GitHub: YestayyAli] | [a_yestay@kbtu.kz] }
+  ==
+  { Footer: privacy statement }
+}
+@endsalt

@@ -180,29 +180,38 @@ Contact is only through links: my GitHub profile (YestayyAli) and my university 
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+index.html (one page, default language: Russian)
+├── Header: name, menu (☰ on a phone), language switch KK | RU | EN
+├── #about        About me
+├── #education    Education
+├── #subjects     Completed subjects
+├── #projects     Projects
+├── #achievements Achievements and hobbies
+├── #plans        Future plans
+├── #contacts     Contacts
+└── Footer: privacy statement
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | wireframe-desktop.puml |
+| Mobile | wireframe-mobile.puml |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | use-case | use-case.puml |
+| Structure | component | components.puml |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | One page index.html with eight parts: header, seven sections and a footer; styles in css/styles.css; all texts in js/translations.js; behaviour in js/main.js |
+| Navigation | A menu in the header with links to the sections (#about, #education …); a click scrolls to the section; on a phone the menu opens with the ☰ button |
+| Language switching | Buttons KK, RU and EN; every text element has a data-i18n key; js/main.js takes the text for the chosen language from js/translations.js, sets <html lang> and the page title, without reloading, so the visitor stays in the same section; Russian by default |
+| Storage | No database and no server code; texts are in a JavaScript file; only the chosen language is saved in the browser's localStorage, so the same language opens on the next visit |
 
 ### 4.4 Design decisions
 
@@ -210,8 +219,8 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | One long page with sections | Several separate pages | The menu simply scrolls to a section, but the page becomes long |
+| 2 | Plain HTML, CSS and JavaScript | React | No build step and no npm, and every line of code is easy to read and explain, but if the site grows, the code will be harder to keep in order |
 
 ### 4.5 Reused components
 
@@ -220,7 +229,7 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| none | | |
 
 ---
 
