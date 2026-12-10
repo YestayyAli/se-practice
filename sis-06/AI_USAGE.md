@@ -6,7 +6,7 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| GitHub Copilot Chat (Agent mode, Codespaces) | Copilot Fusion | code-based implementation (Task 2), fix #1 and fix #2 | `code/validation.js`, `code/logic.js`, `code/output.js`, `code/index.html`, `code/logic.test.js` |
+| GitHub Copilot Chat (Agent mode, Codespaces) | not displayed (Copilot Fusion, Standard plan) | code-based implementation (Task 2), fix #1 and fix #2 | `code/validation.js`, `code/logic.js`, `code/output.js`, `code/index.html`, `code/logic.test.js` |
 | claude.ai (web chat) | Claude Haiku 5.5 | read-only code review (Task 5) | none — "do not modify files" |
 | claude.ai (Project chat) | Claude Opus 5.5 | step-by-step guidance, explaining terms, drafting report tables from my own results, translating my Russian text into English, fixing grammar | none directly; I pasted its text into `report.md` and `AI_USAGE.md` |
 

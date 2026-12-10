@@ -2,7 +2,7 @@
 
 **Name:** Yestay Ali
 **Group:** practice time 18:00-19:00
-**Date:** 2026-12-07
+**Date:** 2026-12-10
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -19,7 +19,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Code-based stack (language, framework) | plain HTML and JavaScript (ES modules), no framework, no dependencies; tests with node --test |
 | Low-code platform and plan | Google Sheets, free personal Google account |
 | Assistant (tool) | GitHub Copilot Chat (Agent mode) in Codespaces |
-| Exact model (with its version, or `not displayed`) | Copilot Fusion |
+| Exact model (with its version, or `not displayed`) | not displayed (Copilot Fusion, Standard plan: it picks or combines models and does not show which one was used) |
 | Environment (OS, browser, editor, runtime versions) | Windows 11, Google Chrome, VS Code in GitHub Codespaces (Linux), Node v24.22.2, Python Python 3.14.2 |
 
 ---
@@ -515,7 +515,7 @@ At least **two** complete exchanges.
 | | |
 | --- | --- |
 | Tool and date | GitHub Copilot Chat, Agent mode, in GitHub Codespaces, 2026-12-06 |
-| Exact model | Copilot Fusion |
+| Exact model | not displayed (Copilot Fusion, Standard plan) |
 | Prompt (summary) | Build the Late Submission Calculator in `sis-06/code` from the feature contract in §2.3: `validation.js`, `logic.js`, `output.js`, `index.html` and tests T1–T8. |
 | Output I used | All files in `code/`: `validation.js`, `logic.js`, `output.js`, `index.html`, `logic.test.js`. |
 | Problems I found in it | `validation.js` accepted `1e2` and `0x10`; `logic.js` had no check for negative hours (`-5` gave a 10% penalty); `validateInput(undefined)` throws TypeError. |
