@@ -237,7 +237,7 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** bd28dff
 
 The exact initial prompt:
 
@@ -314,11 +314,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Read js/main.js and index.html: every function and every data-i18n key is used; none found |
+| Placeholder text | grep for lorem, todo, john doe, example.com in index.html, css and js: none found |
+| Fabricated claims | Read every text in js/translations.js against my facts from section 3: none found |
+| Exposed secrets | grep for api key, token, password, secret in index.html, css and js: none found |
+| Unnecessary packages | Removed package-lock.json and .gitignore left from the Vite template, the .bolt folder and .gitkeep; the site has no packages |
 
 ---
 
