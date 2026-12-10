@@ -1,0 +1,54 @@
+# sis-06/submission.yml — your declaration for this SIS.
+
+schema: 1
+assignment: "sis-06"            # do not edit
+
+student:
+  name: "Yestay Ali"
+  student_id: "24B030255"
+  group: "practice time 18:00-19:00"
+  github: "YestayyAli"
+
+assistant:
+  tool: "GitHub Copilot Chat (Agent mode)"
+  model: "not displayed"
+
+app:
+  name: "Late Submission Calculator"
+  language: javascript
+  lowcode_platform: "Google Sheets"
+  starting_version: new
+
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 5
+  findings_confirmed: 5
+  fixes: 1
+  exchanges: 2
+
+decision:
+  selected: low-code
+  release: ready-with-conditions
+
+checker:
+  pass: 21
+  fail: 1
+  error: 0
+  commit: "b8cc71a"
+  known_fails: [L10]
+
+review_findings:
+  - "finding 1: code/logic.js gave late_penalty 72 for hoursLate -5; fixed in 6.4, test F1 - confirmed"
+  - "finding 2: code/validation.js accepted maxPoints 1e2 as 100; fixed in 6.3, test F2 - confirmed"
+  - "finding 4: code/validation.js validateInput(undefined) throws TypeError; not fixed - confirmed"
+
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
