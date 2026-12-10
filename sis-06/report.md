@@ -552,19 +552,24 @@ I select the low-code build. Both versions passed all 8 test cases. The spreadsh
 
 | | |
 | --- | --- |
-| Confirmed defects | |
-| Fixes | |
-| Remaining limitations | |
-| Residual security risks | |
+| Confirmed defects | review findings #1 (logic.js treated negative hoursLate as late), #2 (validation.js accepted 1e2 and 0x10), #3 (tests missed the 48, 72 and maxPoints 0/101 boundaries), #4 (validateInput(undefined) threw), #5 (dev server bound to 0.0.0.0); in the sheet, =1+1 typed into an input cell is evaluated and accepted (§7.2) |
+| Fixes | #2: isWholeNumber accepts decimal digits only; #1: calculatePenalty returns invalid_input for hoursLate below 0 or above 72; each with a test that failed first (§6.3, §6.4) |
+| Remaining limitations | #3 and #4 are not fixed; the sheet has no automated tests and no Calculate button; part of the minutes in §8.1 were logged by hand |
+| Residual security risks | in the sheet, a formula in an input cell is run, and anyone given edit access could change the formulas in B7-B13; the code version has no third-party dependencies and writes output with textContent |
 
 ### 9.2 Release decision
 
-**Decision:** Ready / Ready with conditions / Not ready
+**Decision:** Ready with conditions
 
 <!-- Keep one answer above. Ready is not allowed while a code-based case in section 5 is FAIL.
      Then at least 30 words: why, naming the findings or test cases it rests on. -->
 
 <!-- Write your justification below this line -->
+**Decision:** Ready with conditions
+
+<!-- Write your justification below this line -->
+
+Ready with conditions. All tests T1-T8 passed, but there is a problem with =1+1: the input cell calculated it as 2 and accepted it. This means a formula can be typed into an input cell instead of a number. Before release, data validation that allows only whole numbers must be added to the input cells B2-B4.
 
 ---
 
@@ -577,8 +582,9 @@ I select the low-code build. Both versions passed all 8 test cases. The spreadsh
      confirmed by T5). It also claimed the counter could go negative; T7 showed it cannot." -->
 
 <!-- Write your reflection below this line -->
+Copilot wrote validation.js, logic.js, output.js, index.html and the tests T1–T8. I checked T1–T8 manually. Claude found 10 possible problems, and this saved me a lot of time on checking. Copilot's validation.js accepted 1e2 and 0x10 as whole numbers, and logic.js had no protection against negative hours: -5 gave a 10% penalty. I checked the old code manually. I ran the old validateInput with node and maxPoints: '1e2'. The result was ok: true, maxPoints: 100, which means the input was accepted, although it should have been rejected. I also ran calculatePenalty with hoursLate: -5. The result was status late_penalty, score 72 and the message -5 hours late: 10% penalty. It should have been invalid_input. T1–T8 checked normal cases, such as maxPoints 100, score 80 and hoursLate 10. But when I ran the code manually with 1e2 and -5, it gave wrong results. I understood that 8 out of 8 passed tests does not mean that everything is correct. I would add tests for the boundaries 48 and 72.
 
-**Next improvement:**
+**Next improvement:**  I would add tests for the boundaries 48 and 72.
 
 ---
 
