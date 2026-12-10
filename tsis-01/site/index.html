@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Али Естай — персональный сайт</title>
+  <meta name="description" content="Персональный сайт Али Естая — студента KBTU: образование, предметы, учебные проекты, достижения и контакты.">
+  <link rel="stylesheet" href="css/styles.css">
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#about" data-i18n="header.name">Yestay Ali</a>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="site-nav"
+              data-i18n-aria="aria.menuOpen" aria-label="Открыть меню">☰</button>
+      <nav id="site-nav" class="site-nav" data-i18n-aria="aria.mainNav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#about" data-i18n="nav.about">Обо мне</a></li>
+          <li><a href="#education" data-i18n="nav.education">Образование</a></li>
+          <li><a href="#subjects" data-i18n="nav.subjects">Пройденные предметы</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Проекты</a></li>
+          <li><a href="#achievements" data-i18n="nav.achievements">Достижения и хобби</a></li>
+          <li><a href="#plans" data-i18n="nav.plans">Планы на будущее</a></li>
+          <li><a href="#contacts" data-i18n="nav.contacts">Контакты</a></li>
+        </ul>
+        <div class="lang-switch" role="group" data-i18n-aria="aria.langSwitch" aria-label="Выбор языка">
+          <button type="button" class="lang-btn" data-lang="kk" aria-pressed="false" data-i18n="lang.kk">KK</button>
+          <button type="button" class="lang-btn active" data-lang="ru" aria-pressed="true" data-i18n="lang.ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" data-i18n="lang.en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="section">
+      <div class="container">
+        <h2 data-i18n="about.title">Обо мне</h2>
+        <p data-i18n="about.text1"></p>
+        <p data-i18n="about.text2"></p>
+      </div>
+    </section>
+
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="education.title">Образование</h2>
+        <ul class="edu-list">
+          <li class="edu-main" data-i18n="education.university"></li>
+          <li data-i18n="education.program"></li>
+          <li data-i18n="education.year"></li>
+          <li><span data-i18n="education.schoolLabel"></span> <span data-i18n="education.school"></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="subjects" class="section">
+      <div class="container">
+        <h2 data-i18n="subjects.title">Пройденные предметы</h2>
+        <div class="card-grid subjects-grid">
+          <article class="card">
+            <h3 data-i18n="subjects.s1.name"></h3>
+            <p data-i18n="subjects.s1.desc"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s2.name"></h3>
+            <p data-i18n="subjects.s2.desc"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s3.name"></h3>
+            <p data-i18n="subjects.s3.desc"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s4.name"></h3>
+            <p data-i18n="subjects.s4.desc"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s5.name"></h3>
+            <p data-i18n="subjects.s5.desc"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s6.name"></h3>
+            <p data-i18n="subjects.s6.desc"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s7.name"></h3>
+            <p data-i18n="subjects.s7.desc"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s8.name"></h3>
+            <p data-i18n="subjects.s8.desc"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s9.name"></h3>
+            <p data-i18n="subjects.s9.desc"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s10.name"></h3>
+            <p data-i18n="subjects.s10.desc"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s11.name"></h3>
+            <p data-i18n="subjects.s11.desc"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s12.name"></h3>
+            <p data-i18n="subjects.s12.desc"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s13.name"></h3>
+            <p data-i18n="subjects.s13.desc"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="projects.title">Проекты</h2>
+        <p class="projects-intro" data-i18n="projects.intro"></p>
+        <div class="card-grid projects-grid">
+          <article class="card">
+            <h3 data-i18n="projects.p1.title"></h3>
+            <p data-i18n="projects.p1.desc"></p>
+            <p class="tech" data-i18n="projects.p1.tech"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="projects.p2.title"></h3>
+            <p data-i18n="projects.p2.desc"></p>
+            <p class="tech" data-i18n="projects.p2.tech"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="projects.p3.title"></h3>
+            <p data-i18n="projects.p3.desc"></p>
+            <p class="tech" data-i18n="projects.p3.tech"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="projects.p4.title"></h3>
+            <p data-i18n="projects.p4.desc"></p>
+            <p class="tech" data-i18n="projects.p4.tech"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="projects.p5.title"></h3>
+            <p data-i18n="projects.p5.desc"></p>
+            <p class="tech" data-i18n="projects.p5.tech"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="section">
+      <div class="container">
+        <h2 data-i18n="achievements.title">Достижения и хобби</h2>
+        <div class="two-col">
+          <div class="card">
+            <h3 data-i18n="achievements.listTitle"></h3>
+            <ul>
+              <li data-i18n="achievements.a1"></li>
+              <li data-i18n="achievements.a2"></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 data-i18n="achievements.hobbiesTitle"></h3>
+            <ul>
+              <li data-i18n="achievements.h1"></li>
+              <li data-i18n="achievements.h2"></li>
+              <li data-i18n="achievements.h3"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="plans.title">Планы на будущее</h2>
+        <p data-i18n="plans.text"></p>
+      </div>
+    </section>
+
+    <section id="contacts" class="section">
+      <div class="container">
+        <h2 data-i18n="contacts.title">Контакты</h2>
+        <ul class="contacts-list">
+          <li>
+            <span data-i18n="contacts.github"></span>
+            <a href="https://github.com/YestayyAli" target="_blank" rel="noopener noreferrer"
+               data-i18n="contacts.githubLink">github.com/YestayyAli</a>
+          </li>
+          <li>
+            <span data-i18n="contacts.email"></span>
+            <a href="mailto:a_yestay@kbtu.kz" data-i18n="contacts.emailLink">a_yestay@kbtu.kz</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.privacy"></p>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+/* Все тексты сайта: kk, ru, en. Никаких текстов в HTML. */
+const translations = {
+  kk: {
+    "meta": {
+      "title": "Али Естай — жеке сайт",
+      "description": "Али Естайдың жеке сайты — KBTU студенты: білім, өтілген пәндер, оқу жобалары, жетістіктер және байланыстар."
+    },
+    "header": { "name": "Yestay Ali" },
+    "lang": { "kk": "KK", "ru": "RU", "en": "EN" },
+    "aria": {
+      "mainNav": "Негізгі навигация",
+      "langSwitch": "Тіл таңдауы",
+      "menuOpen": "Мәзірді ашу",
+      "menuClose": "Мәзірді жабу"
+    },
+    "nav": {
+      "about": "Мен туралы",
+      "education": "Білім",
+      "subjects": "Өтілген пәндер",
+      "projects": "Жобалар",
+      "achievements": "Жетістіктер мен хобби",
+      "plans": "Болашақ жоспарлар",
+      "contacts": "Байланыстар"
+    },
+    "about": {
+      "title": "Мен туралы",
+      "text1": "Менің атым — Али Естай. Мен KBTU-да «Компьютерлік технологиялар және бағдарламалық қамтамасыз ету» бакалавриат бағдарламасының 3-курс студентімін.",
+      "text2": "Бағдарламалық қамтамасыз етуді әзірлеуді оқып, білімімді оқу жобалары арқылы тереңдетемін."
+    },
+    "education": {
+      "title": "Білім",
+      "university": "KBTU (Қазақ-Британ техникалық университеті)",
+      "program": "«Компьютерлік технологиялар және бағдарламалық қамтамасыз ету» бакалавриаты",
+      "year": "3-курс (5-семестр)",
+      "schoolLabel": "Алдыңғы мектеп:",
+      "school": "Secondary Technical Gymnasium"
+    },
+    "subjects": {
+      "title": "Өтілген пәндер",
+      "s1": { "name": "Programming Principles 1", "desc": "Бағдарламалау негіздері: айнымалылар, шарттар, циклдер және қарапайым бағдарламалар жазу." },
+      "s2": { "name": "Programming Principles 2", "desc": "Бағдарламалауды тереңірек меңгеру: функциялар, негізгі деректер құрылымдары және ауқымды тапсырмалар." },
+      "s3": { "name": "Calculus 1", "desc": "Шектер, туындылар және интегралдау негіздері." },
+      "s4": { "name": "Calculus 2", "desc": "Жоғары деңгейдегі интегралдар, қатарлар және бірнеше айнымалы функциялар." },
+      "s5": { "name": "Linear Algebra for Engineers", "desc": "Матрицалар, векторлар, сызықтық теңдеулер жүйелері және олардың инженерлік қолданылуы." },
+      "s6": { "name": "Information and Communication Technology", "desc": "Компьютер негіздері, кеңселік құралдар, желілер және интернет-технологиялар." },
+      "s7": { "name": "Discrete Structures", "desc": "Логика, жиындар, графтар және комбинаторика — информатиканың математикалық негізі." },
+      "s8": { "name": "Statistics", "desc": "Деректерді жинау және талдау, ықтималдық және статистикалық әдістер." },
+      "s9": { "name": "Databases", "desc": "Реляциялық деректер моделі, SQL тілі және деректер қорын жобалау." },
+      "s10": { "name": "Algorithms and Data Structures", "desc": "Классикалық алгоритмдер, күрделілікті бағалау және негізгі деректер құрылымдары." },
+      "s11": { "name": "Web Development", "desc": "HTML, CSS, JavaScript және веб-беттер мен қосымшалар жасау." },
+      "s12": { "name": "Operating Systems and System Programming", "desc": "Операциялық жүйелердің жұмысы: процестер, жад және төменгі деңгейдегі бағдарламалау." },
+      "s13": { "name": "Object-Oriented Programming and Design", "desc": "Кластар, объектілер және бағдарламаны оңай қолдауға арналған жобалау принциптері мен үлгілері." }
+    },
+    "projects": {
+      "title": "Жобалар",
+      "intro": "Оқу жобалары ИИ-көмекшісімен орындалды; мен кодты тексердім, тесттеп және түзеттім.",
+      "p1": {
+        "title": "Smart Campus: бөлме каталогы және сүзгі",
+        "desc": "Бөлмелердің бос тұруын тексеру: 4+ бөлмеден тұратын каталог, сыйымдылық пен жабдық бойынша сүзгі; жоба модульдерге бөлінген, 10+ автоматты тест бар.",
+        "tech": "React, TypeScript, Vite, Vitest"
+      },
+      "p2": {
+        "title": "Smart Campus: тәуекелдерді шолу және рефакторинг",
+        "desc": "Жобаның аудиты: тәуекелдерді табу, ИИ-шолушының ескертулерін тексеру, екі нақты мәселені түзету, AGENTS.md нұсқаулар файлы.",
+        "tech": "React, TypeScript, Vitest"
+      },
+      "p3": {
+        "title": "Smart Campus: «Бос тұруды түсіндіру»",
+        "desc": "Тексерудің шешімін бір сөйлеммен түсіндіретін батырма: (мок) тіл моделіне адаптер арқылы, қосымша мәтінмен; ИИ-агенттің код шолуы.",
+        "tech": "React, TypeScript, Vitest"
+      },
+      "p4": {
+        "title": "Smart Campus: код және low-code",
+        "desc": "Бір функция екі рет жасалды — кодта және Google Sheets-те, 8 ортақ тестпен тексерілді; еңбек шығыны мен қауіпсіздік бойынша салыстыру.",
+        "tech": "React, TypeScript, Google Sheets"
+      },
+      "p5": {
+        "title": "Кеш тапсыру калькуляторы",
+        "desc": "Қорытынды бағаны кеш тапсыру штрафымен есептейтін калькулятор; кодта және Google Sheets-те жасалған, ИИ-шолу және екі түзетумен.",
+        "tech": "HTML, JavaScript, Google Sheets"
+      }
+    },
+    "achievements": {
+      "title": "Жетістіктер мен хобби",
+      "listTitle": "Жетістіктер",
+      "a1": "Информатика бойынша қалалық олимпиадада 2-орын",
+      "a2": "Шахматтан бірінші спорт разряды",
+      "hobbiesTitle": "Хобби",
+      "h1": "Атпен жүру",
+      "h2": "Гольф",
+      "h3": "Компьютерлік ойындар"
+    },
+    "plans": {
+      "title": "Болашақ жоспарлар",
+      "text": "Германияда магистратураға түсуді жоспарлап отырмын."
+    },
+    "contacts": {
+      "title": "Байланыстар",
+      "github": "GitHub:",
+      "githubLink": "github.com/YestayyAli",
+      "email": "Университеттік пошта:",
+      "emailLink": "a_yestay@kbtu.kz"
+    },
+    "footer": {
+      "privacy": "Сайт жеке деректерді жинамайды және cookies, аналитика немесе жарнаманы қолданбайды; браузердің localStorage-інде тек таңдалған тіл сақталады; телефон нөмірі, үй мекенжайы және студенттік билет нөмірі жарияланбайды."
+    }
+  },
+
+  ru: {
+    "meta": {
+      "title": "Али Естай — персональный сайт",
+      "description": "Персональный сайт Али Естая — студента KBTU: образование, предметы, учебные проекты, достижения и контакты."
+    },
+    "header": { "name": "Yestay Ali" },
+    "lang": { "kk": "KK", "ru": "RU", "en": "EN" },
+    "aria": {
+      "mainNav": "Основная навигация",
+      "langSwitch": "Выбор языка",
+      "menuOpen": "Открыть меню",
+      "menuClose": "Закрыть меню"
+    },
+    "nav": {
+      "about": "Обо мне",
+      "education": "Образование",
+      "subjects": "Пройденные предметы",
+      "projects": "Проекты",
+      "achievements": "Достижения и хобби",
+      "plans": "Планы на будущее",
+      "contacts": "Контакты"
+    },
+    "about": {
+      "title": "Обо мне",
+      "text1": "Меня зовут Али Естай. Я студент 3 курса KBTU по программе бакалавриата «Компьютерные технологии и программное обеспечение».",
+      "text2": "Я изучаю разработку программного обеспечения и закрепляю знания в учебных проектах."
+    },
+    "education": {
+      "title": "Образование",
+      "university": "KBTU (Казахско-Британский технический университет)",
+      "program": "Бакалавриат «Компьютерные технологии и программное обеспечение»",
+      "year": "3-й курс (5-й семестр)",
+      "schoolLabel": "Предыдущая школа:",
+      "school": "Secondary Technical Gymnasium"
+    },
+    "subjects": {
+      "title": "Пройденные предметы",
+      "s1": { "name": "Programming Principles 1", "desc": "Основы программирования: переменные, условия, циклы и написание простых программ." },
+      "s2": { "name": "Programming Principles 2", "desc": "Углублённая практика программирования: функции, базовые структуры данных и более крупные задания." },
+      "s3": { "name": "Calculus 1", "desc": "Пределы, производные и основы интегрального исчисления." },
+      "s4": { "name": "Calculus 2", "desc": "Интегралы более высокого уровня, ряды и функции нескольких переменных." },
+      "s5": { "name": "Linear Algebra for Engineers", "desc": "Матрицы, векторы и системы линейных уравнений с инженерными приложениями." },
+      "s6": { "name": "Information and Communication Technology", "desc": "Основы устройства компьютеров, офисные инструменты, сети и интернет-технологии." },
+      "s7": { "name": "Discrete Structures", "desc": "Логика, множества, графы и комбинаторика — математическая основа информатики." },
+      "s8": { "name": "Statistics", "desc": "Сбор и анализ данных, вероятность и статистические методы." },
+      "s9": { "name": "Databases", "desc": "Реляционные модели данных, язык SQL и проектирование баз данных." },
+      "s10": { "name": "Algorithms and Data Structures", "desc": "Классические алгоритмы, оценка сложности и основные структуры данных." },
+      "s11": { "name": "Web Development", "desc": "HTML, CSS, JavaScript и создание веб-страниц и приложений." },
+      "s12": { "name": "Operating Systems and System Programming", "desc": "Устройство операционных систем: процессы, память и низкоуровневое программирование." },
+      "s13": { "name": "Object-Oriented Programming and Design", "desc": "Классы, объекты, принципы и шаблоны проектирования для удобного сопровождения кода." }
+    },
+    "projects": {
+      "title": "Проекты",
+      "intro": "Учебные проекты, выполненные с помощью ИИ-ассистента; я проверял, тестировал и исправлял код.",
+      "p1": {
+        "title": "Smart Campus: каталог комнат и фильтр",
+        "desc": "Проверка доступности комнат с каталогом из 4+ комнат, фильтрацией по вместимости и оборудованию; проект разделён на модули, есть 10+ автоматических тестов.",
+        "tech": "React, TypeScript, Vite, Vitest"
+      },
+      "p2": {
+        "title": "Smart Campus: обзор рисков и рефакторинг",
+        "desc": "Аудит проекта: поиск рисков, проверка замечаний ИИ-ревьюера, исправление двух реальных проблем, файл инструкций AGENTS.md.",
+        "tech": "React, TypeScript, Vitest"
+      },
+      "p3": {
+        "title": "Smart Campus: «Объяснить доступность»",
+        "desc": "Кнопка, которая одним предложением объясняет решение проверялки через адаптер к (моковой) языковой модели с резервным текстом; ревью кода ИИ-агентом.",
+        "tech": "React, TypeScript, Vitest"
+      },
+      "p4": {
+        "title": "Smart Campus: код против low-code",
+        "desc": "Одна и та же функция, реализованная дважды — в коде и в Google Sheets, проверенная 8 общими тестами; сравнение по трудозатратам и безопасности.",
+        "tech": "React, TypeScript, Google Sheets"
+      },
+      "p5": {
+        "title": "Калькулятор поздней сдачи",
+        "desc": "Калькулятор итоговой оценки со штрафом за позднюю сдачу, реализованный в коде и в Google Sheets, с ИИ-ревью и двумя исправлениями.",
+        "tech": "HTML, JavaScript, Google Sheets"
+      }
+    },
+    "achievements": {
+      "title": "Достижения и хобби",
+      "listTitle": "Достижения",
+      "a1": "2-е место на городской олимпиаде по информатике",
+      "a2": "Первый спортивный разряд по шахматам",
+      "hobbiesTitle": "Хобби",
+      "h1": "Верховая езда",
+      "h2": "Гольф",
+      "h3": "Компьютерные игры"
+    },
+    "plans": {
+      "title": "Планы на будущее",
+      "text": "Планирую поступить в магистратуру в Германии."
+    },
+    "contacts": {
+      "title": "Контакты",
+      "github": "GitHub:",
+      "githubLink": "github.com/YestayyAli",
+      "email": "Университетская почта:",
+      "emailLink": "a_yestay@kbtu.kz"
+    },
+    "footer": {
+      "privacy": "Сайт не собирает персональные данные и не использует cookies, аналитику или рекламу; в localStorage браузера сохраняется только выбранный язык; телефон, домашний адрес и номер студенческого билета не публикуются."
+    }
+  },
+
+  en: {
+    "meta": {
+      "title": "Yestay Ali — personal website",
+      "description": "Personal website of Yestay Ali, a KBTU student: education, completed subjects, course projects, achievements and contacts."
+    },
+    "header": { "name": "Yestay Ali" },
+    "lang": { "kk": "KK", "ru": "RU", "en": "EN" },
+    "aria": {
+      "mainNav": "Main navigation",
+      "langSwitch": "Language selection",
+      "menuOpen": "Open menu",
+      "menuClose": "Close menu"
+    },
+    "nav": {
+      "about": "About me",
+      "education": "Education",
+      "subjects": "Completed subjects",
+      "projects": "Projects",
+      "achievements": "Achievements and hobbies",
+      "plans": "Future plans",
+      "contacts": "Contacts"
+    },
+    "about": {
+      "title": "About me",
+      "text1": "My name is Yestay Ali. I am a 3rd-year student at KBTU, in the bachelor program “Computer technologies and software”.",
+      "text2": "I study software development and strengthen my knowledge through course projects."
+    },
+    "education": {
+      "title": "Education",
+      "university": "KBTU (Kazakh-British Technical University)",
+      "program": "Bachelor program “Computer technologies and software”",
+      "year": "3rd year (5th semester)",
+      "schoolLabel": "Previous school:",
+      "school": "Secondary Technical Gymnasium"
+    },
+    "subjects": {
+      "title": "Completed subjects",
+      "s1": { "name": "Programming Principles 1", "desc": "Programming basics: variables, conditions, loops and writing simple programs." },
+      "s2": { "name": "Programming Principles 2", "desc": "Deeper programming practice: functions, basic data structures and larger assignments." },
+      "s3": { "name": "Calculus 1", "desc": "Limits, derivatives and the basics of integration." },
+      "s4": { "name": "Calculus 2", "desc": "Advanced integration, series and functions of several variables." },
+      "s5": { "name": "Linear Algebra for Engineers", "desc": "Matrices, vectors and systems of linear equations with engineering applications." },
+      "s6": { "name": "Information and Communication Technology", "desc": "Computer basics, office tools, networks and internet technologies." },
+      "s7": { "name": "Discrete Structures", "desc": "Logic, sets, graphs and combinatorics — the mathematical basis of computer science." },
+      "s8": { "name": "Statistics", "desc": "Collecting and analysing data, probability and statistical methods." },
+      "s9": { "name": "Databases", "desc": "Relational data models, SQL and database design." },
+      "s10": { "name": "Algorithms and Data Structures", "desc": "Classic algorithms, complexity analysis and core data structures." },
+      "s11": { "name": "Web Development", "desc": "HTML, CSS, JavaScript and building web pages and applications." },
+      "s12": { "name": "Operating Systems and System Programming", "desc": "How operating systems work: processes, memory and low-level programming." },
+      "s13": { "name": "Object-Oriented Programming and Design", "desc": "Classes, objects and design principles and patterns for maintainable software." }
+    },
+    "projects": {
+      "title": "Projects",
+      "intro": "Course projects made with an AI assistant; I reviewed, tested and fixed the code.",
+      "p1": {
+        "title": "Smart Campus: room catalog and filter",
+        "desc": "A room availability checker with a catalog of 4+ rooms filtered by capacity and equipment, split into modules, with 10+ automated tests.",
+        "tech": "React, TypeScript, Vite, Vitest"
+      },
+      "p2": {
+        "title": "Smart Campus: risk review and refactor",
+        "desc": "An audit of the project: finding risks, checking an AI reviewer's findings, fixing two real problems, an AGENTS.md instruction file.",
+        "tech": "React, TypeScript, Vitest"
+      },
+      "p3": {
+        "title": "Smart Campus: “Explain availability”",
+        "desc": "A button that explains the checker's decision in one sentence through an adapter to a (mock) language model with a fallback text; an AI agent code review.",
+        "tech": "React, TypeScript, Vitest"
+      },
+      "p4": {
+        "title": "Smart Campus: code vs low-code",
+        "desc": "The same feature built twice, in code and in Google Sheets, checked with 8 shared tests, compared by effort and security.",
+        "tech": "React, TypeScript, Google Sheets"
+      },
+      "p5": {
+        "title": "Late Submission Calculator",
+        "desc": "A calculator of the final score with a late-submission penalty, built in code and in Google Sheets, with an AI review and two fixes.",
+        "tech": "HTML, JavaScript, Google Sheets"
+      }
+    },
+    "achievements": {
+      "title": "Achievements and hobbies",
+      "listTitle": "Achievements",
+      "a1": "2nd place in a city olympiad in informatics",
+      "a2": "First category (sports rank) in chess",
+      "hobbiesTitle": "Hobbies",
+      "h1": "Horse riding",
+      "h2": "Golf",
+      "h3": "Computer games"
+    },
+    "plans": {
+      "title": "Future plans",
+      "text": "I plan to apply for a master's degree in Germany."
+    },
+    "contacts": {
+      "title": "Contacts",
+      "github": "GitHub:",
+      "githubLink": "github.com/YestayyAli",
+      "email": "University e-mail:",
+      "emailLink": "a_yestay@kbtu.kz"
+    },
+    "footer": {
+      "privacy": "This site collects no personal data and uses no cookies, analytics or advertising; only the chosen language is saved in the browser's localStorage; no phone number, home address or student ID is published."
+    }
+  }
+};

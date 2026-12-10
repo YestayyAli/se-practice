@@ -15,7 +15,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | --- | --- |
 | Vibe-coding platform and plan (`free` and its name) | Bolt.new, free plan |
 | Assistant (tool) | Bolt.new built-in assistant |
-| Exact model (with its version, or `not displayed`) | (посмотрим в Bolt.new на CP3) |
+| Exact model (with its version, or `not displayed`) | not displayed (Bolt Agent, Standard mode) |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | HTML, CSS, vanilla JavaScript; no CSS framework, no build step |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English |
 | Hosting (InfinityFree, the subdomain) | InfinityFree, https://yestay-ali.free.nf |
@@ -242,7 +242,69 @@ is none.
 The exact initial prompt:
 
 ```text
-(paste here)
+Build my personal website. Follow these requirements exactly.
+
+STACK AND FILES (hard constraints)
+- Plain HTML, CSS and vanilla JavaScript only. No React, no Vite, no npm, no package.json, no build step, no CSS framework, no external libraries, fonts or CDNs.
+- Create exactly these files:
+  index.html - one page, semantic HTML (header, nav, main, section, footer), <meta charset="UTF-8">, viewport meta, <title> and <meta name="description">
+  css/styles.css - all styles
+  js/translations.js - ALL texts of the site in Kazakh (kk), Russian (ru) and English (en) in one object
+  js/main.js - language switch and mobile menu
+  README.md - what the site is, how to run it (open index.html or any static server), how to deploy (upload the files to /htdocs on InfinityFree)
+  AGENTS.md - instructions for an AI agent: scope, commands, conventions (texts only in js/translations.js, no frameworks, no build), and the acceptance criteria below
+- It will be hosted as static files on InfinityFree over HTTPS.
+
+PAGE STRUCTURE (one long page, in this order)
+Header: my name "Yestay Ali", a navigation menu to every section, and a language switch KK | RU | EN.
+1. #about - About me
+2. #education - Education
+3. #subjects - Completed subjects
+4. #projects - Projects
+5. #achievements - Achievements and hobbies
+6. #plans - Future plans
+7. #contacts - Contacts
+Footer: a short privacy statement.
+
+LANGUAGE SWITCH
+- Every visible text, every navigation label, every button, every aria-label, the <title> and the meta description come from js/translations.js through data-i18n keys. No text is hard-coded three times.
+- Clicking KK, RU or EN replaces the texts without reloading the page, so the visitor stays in the same section.
+- Set <html lang> to kk, ru or en. The active language button is highlighted.
+- Default language: Russian. Save the chosen language in localStorage under the key "lang" and use it on the next visit.
+- Kazakh texts must use correct Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і).
+
+NAVIGATION AND LAYOUT
+- Every menu item scrolls to its section in one click (smooth scrolling).
+- On screens narrower than 768 px the menu is hidden behind a hamburger button (☰) with aria-expanded; the button opens and closes the menu, and the menu closes after a click on an item.
+- On a 360 px wide phone there is no horizontal scrolling. Subject and project cards are a grid on desktop and one column on a phone.
+- Clean, simple, restrained design with good contrast and visible focus styles for keyboard users. Light animations are welcome.
+- Every image, if any, has an alt text. Do not use photos of people.
+
+CONTENT (use ONLY these facts; do not invent anything: no awards, projects, skills, numbers or universities that are not listed here; no placeholder text such as Lorem ipsum or John Doe)
+About me: Yestay Ali, a 3rd-year student at KBTU (Kazakh-British Technical University) in the bachelor program "Computer technologies and software". Write a short, modest 2-3 sentence introduction from these facts only.
+Education: KBTU, bachelor program "Computer technologies and software", 3rd year (5th semester). Previous school: Secondary Technical Gymnasium.
+Completed subjects (names exactly as below, each with a neutral one-line description of what the subject covers; no grades):
+Programming Principles 1; Programming Principles 2; Calculus 1; Calculus 2; Linear Algebra for Engineers; Information and Communication Technology; Discrete Structures; Statistics; Databases; Algorithms and Data Structures; Web Development; Operating Systems and System Programming; Object-Oriented Programming and Design.
+Projects (course projects in the AI-Driven Software Engineering course at KBTU; add one sentence to the section: "Course projects made with an AI assistant; I reviewed, tested and fixed the code." No links):
+1. Smart Campus: room catalog and filter - a room availability checker with a catalog of 4+ rooms filtered by capacity and equipment, split into modules, with 10+ automated tests. React, TypeScript, Vite, Vitest.
+2. Smart Campus: risk review and refactor - an audit of the project: finding risks, checking an AI reviewer's findings, fixing two real problems, an AGENTS.md instruction file. React, TypeScript, Vitest.
+3. Smart Campus: "Explain availability" - a button that explains the checker's decision in one sentence through an adapter to a (mock) language model with a fallback text; an AI agent code review. React, TypeScript, Vitest.
+4. Smart Campus: code vs low-code - the same feature built twice, in code and in Google Sheets, checked with 8 shared tests, compared by effort and security. React, TypeScript, Google Sheets.
+5. Late Submission Calculator - a calculator of the final score with a late-submission penalty, built in code and in Google Sheets, with an AI review and two fixes. HTML, JavaScript, Google Sheets.
+Achievements: 2nd place in a city olympiad in informatics; first category (sports rank) in chess.
+Hobbies: horse riding, golf, computer games.
+Future plans: I plan to apply for a master's degree in Germany. Do not name any university.
+Contacts: GitHub https://github.com/YestayyAli and university e-mail a_yestay@kbtu.kz (mailto link). No contact form, no phone number, no address.
+Privacy statement: the site collects no personal data and uses no cookies, analytics or advertising; only the chosen language is saved in the browser's localStorage; no phone number, home address or student ID is published.
+
+ACCEPTANCE CRITERIA
+AC-01: Given the visitor has opened the site, when they click the language switch, then the text on the whole site is shown in the chosen language and the visitor stays in the same section.
+AC-02: Given a classmate has opened the site, when they click "Achievements and hobbies" in the navigation, then the page scrolls to that section and they see the achievements and hobbies.
+AC-03: Given a teacher has opened the site, when they click "Completed subjects", then the page scrolls there and they see the list of completed subjects with descriptions.
+AC-04: Given an employer has opened the site, when they click "Education", then the page scrolls there and they see KBTU, the major and the previous school.
+AC-05: Given a user has opened the site, when they look at the navigation, then they see all sections of the site.
+AC-06: Given an employer has opened the site, when they click "Contacts", then the page scrolls there, they see the contact links, and a link opens when clicked.
+Non-functional: HTTPS only; Lighthouse Performance 80 or higher; every section reachable in one click from the menu; no address, phone number or student ID; all texts in one file (js/translations.js); no horizontal scrolling at 360 px; every image has an alt text.
 ```
 
 ### 5.2 Clean-up of the generated code
