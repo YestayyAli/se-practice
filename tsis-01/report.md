@@ -335,23 +335,25 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Menu link: About me | navigation | Мен туралы | Обо мне | About me |
+| Menu link: Contacts | navigation | Байланыстар | Контакты | Contacts |
+| Hamburger button label (aria-label) | button | Мәзірді ашу | Открыть меню | Open menu |
+| Back-to-top button label (aria-label) | button | Жоғарыға қайту | Вернуться наверх | Back to top |
+| 404 error heading | validation | Бет табылмады | Страница не найдена | Page not found |
+| 404 error message | validation | Бұл бет жоқ немесе оның мекенжайы өзгертілген. | Такой страницы не существует или она была перемещена. | This page does not exist or may have been moved. |
+| 404 link back home | validation | Басты бетке оралу | Вернуться на главную | Back to the home page |
+| Page title (<title>) | metadata | Естай Али - жеке сайт | Естай Али - персональный сайт | Yestay Ali - personal website |
+| Meta description | metadata | Естай Алидің жеке сайты - KBTU студенты: білім, өтілген пәндер, оқу жобалары, жетістіктер және байланыстар. | Персональный сайт Естая Али - студента KBTU: образование, предметы, учебные проекты, достижения и контакты. | Personal website of Yestay Ali, a KBTU student: education, completed subjects, course projects, achievements and contacts. |
+| Hero subtitle | content | KBTU-да 3-курс студенті · Компьютерлік технологиялар және бағдарламалық қамтамасыз ету | Студент 3-го курса KBTU · Компьютерные технологии и программное обеспечение | 3rd-year student at KBTU · Computer technologies and software |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | I read every Kazakh and Russian text on the site myself. Bolt.new made the first translations and Claude Opus 5.5 translated my new texts about me. I found that the order of my name differed between the languages and changed it to surname + first name everywhere; in Kazakh I replaced "ағам" with "жездем". |
+| How the switch keeps the visitor on the same page | The site is one page; js/main.js replaces the texts by data-i18n keys without reloading, so the scroll position and the section stay the same; the 404 page uses the same switch |
+| `lang` attribute per language | js/main.js sets <html lang="kk">, <html lang="ru"> or <html lang="en"> on every switch; Russian by default; checked in DevTools → Elements |
+| UTF-8 and Kazakh letters checked on the deployed site | (заполним на CP5, после загрузки на InfinityFree) |
 
 ---
 
