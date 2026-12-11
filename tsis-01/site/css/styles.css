@@ -1,7 +1,7 @@
 /* Yestay Ali — personal site. Plain CSS, no frameworks. */
 
 :root {
-  --bg: #33251e;
+  --bg: #f6f7f9;
   --surface: #ffffff;
   --text: #1c2128;
   --muted: #57606a;
@@ -34,12 +34,7 @@ body {
   font-size: 16px;
   line-height: 1.5;
   color: var(--text);
-  background: linear-gradient(180deg,
-    #07152f 0%, #1c3e60 5%,
-    #5d849b 9%, #d8e6e5 15%,
-    #a6bcc0 22%, #607578 45%,
-    #45585b 64%, #53605a 74%,
-    #75604a 83%, #49372b 93%, #33251e 100%);
+  background: var(--bg);
 }
 
 .container {
@@ -169,157 +164,20 @@ body {
 /* Sections */
 
 .section {
-  position: relative;
-  isolation: isolate;
   padding: 56px 0;
   scroll-margin-top: 80px;
-  background: transparent;
 }
 
 .section-alt {
-  background: transparent;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   padding: 72px 0;
-  background: linear-gradient(180deg, #07152f 0%, #1c3e60 100%);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1px 1px at 8% 24%, #ffffff 99%, transparent),
-    radial-gradient(1.5px 1.5px at 18% 72%, #d7e8ff 99%, transparent),
-    radial-gradient(1px 1px at 31% 42%, #ffffff 99%, transparent),
-    radial-gradient(1px 1px at 44% 17%, #d7e8ff 99%, transparent),
-    radial-gradient(1.5px 1.5px at 59% 63%, #ffffff 99%, transparent),
-    radial-gradient(1px 1px at 73% 31%, #d7e8ff 99%, transparent),
-    radial-gradient(1px 1px at 87% 76%, #ffffff 99%, transparent),
-    radial-gradient(1px 1px at 95% 15%, #d7e8ff 99%, transparent);
-  background-size: 210px 150px;
-  animation: star-twinkle 5s ease-in-out infinite alternate;
-}
-
-.hero-inner {
-  position: relative;
-  z-index: 1;
-}
-
-.hero-copy h1,
-.hero-copy > p {
-  color: #ffffff;
-}
-
-.section-sky {
-  background: linear-gradient(180deg, #1c3e60 0%, #d8e6e5 100%);
-}
-
-#education.section-sky {
-  background: linear-gradient(180deg, #d8e6e5 0%, #a6bcc0 100%);
-}
-
-#subjects {
-  background: linear-gradient(180deg, #a6bcc0 0%, #607578 100%);
-}
-
-#projects {
-  background: linear-gradient(180deg, #607578 0%, #45585b 100%);
-}
-
-#achievements {
-  background: linear-gradient(180deg, #45585b 0%, #53605a 100%);
-}
-
-#plans {
-  background: linear-gradient(180deg, #53605a 0%, #75604a 100%);
-}
-
-#contacts {
-  background: linear-gradient(180deg, #75604a 0%, #49372b 100%);
-}
-
-.section-light-heading h2 {
-  color: #ffffff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-}
-
-.section-dark-heading h2 {
-  color: #1c2128;
-}
-
-.section-sky::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.66;
-  background:
-    radial-gradient(ellipse 120px 28px at 17% 72%, rgba(255, 255, 255, 0.82) 0 99%, transparent 101%),
-    radial-gradient(ellipse 65px 42px at 17% 67%, rgba(255, 255, 255, 0.82) 0 99%, transparent 101%),
-    radial-gradient(ellipse 78px 38px at 23% 69%, rgba(255, 255, 255, 0.82) 0 99%, transparent 101%),
-    radial-gradient(ellipse 150px 32px at 78% 32%, rgba(255, 255, 255, 0.7) 0 99%, transparent 101%),
-    radial-gradient(ellipse 70px 45px at 77% 27%, rgba(255, 255, 255, 0.7) 0 99%, transparent 101%),
-    radial-gradient(ellipse 90px 40px at 84% 29%, rgba(255, 255, 255, 0.7) 0 99%, transparent 101%);
-}
-
-.section .container {
-  position: relative;
-  z-index: 1;
-}
-
-.section-art {
-  position: absolute;
-  z-index: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  display: block;
-  width: 100%;
-  pointer-events: none;
-}
-
-.mountain-art {
-  height: 190px;
-}
-
-.skyline-art {
-  height: 150px;
-}
-
-.street-art {
-  height: 150px;
-}
-
-#subjects,
-#projects,
-#achievements,
-#plans {
-  padding-bottom: 170px;
-}
-
-.content-card {
-  padding: 20px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-.content-card p {
-  color: var(--muted);
-}
-
-@keyframes star-twinkle {
-  from { opacity: 0.9; }
-  to { opacity: 0.45; }
+  background: linear-gradient(120deg, #e8eefb 0%, #f6f7f9 68%, #ffffff 100%);
+  border-bottom: 1px solid var(--border);
 }
 
 .hero-copy h1 {
@@ -485,10 +343,6 @@ p:last-child {
   margin-bottom: 20px;
 }
 
-.projects-intro.content-card {
-  margin-bottom: 20px;
-}
-
 /* Achievements */
 
 .two-col {
@@ -527,10 +381,6 @@ p:last-child {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.contacts-list.content-card {
-  padding: 20px;
 }
 
 .contacts-list li {
@@ -582,7 +432,7 @@ p:last-child {
 /* Footer */
 
 .site-footer {
-  background: linear-gradient(180deg, #49372b 0%, #33251e 100%);
+  background: #23272e;
   color: #c9cfd6;
   padding: 28px 0;
 }
@@ -622,10 +472,6 @@ button:focus-visible {
   .section .container {
     opacity: 1;
     transform: none;
-  }
-
-  .hero::before {
-    animation: none;
   }
 
   .card:hover,
@@ -707,22 +553,6 @@ button:focus-visible {
 
   .section {
     padding: 40px 0;
-  }
-
-  #subjects,
-  #projects,
-  #achievements,
-  #plans {
-    padding-bottom: 150px;
-  }
-
-  .mountain-art {
-    height: 140px;
-  }
-
-  .skyline-art,
-  .street-art {
-    height: 115px;
   }
 
   .two-col,

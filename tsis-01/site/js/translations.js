@@ -2,8 +2,8 @@
 const translations = {
   kk: {
     "meta": {
-      "title": "Али Естай — жеке сайт",
-      "description": "Али Естайдың жеке сайты — KBTU студенты: білім, өтілген пәндер, оқу жобалары, жетістіктер және байланыстар."
+      "title": "Али Естай - жеке сайт",
+      "description": "Али Естайдың жеке сайты - KBTU студенты: білім, өтілген пәндер, оқу жобалары, жетістіктер және байланыстар."
     },
     "header": { "name": "Yestay Ali" },
     "hero": {
@@ -29,8 +29,10 @@ const translations = {
     },
     "about": {
       "title": "Мен туралы",
-      "text1": "Менің атым — Али Естай. Мен KBTU-да «Компьютерлік технологиялар және бағдарламалық қамтамасыз ету» бакалавриат бағдарламасының 3-курс студентімін.",
-      "text2": "Бағдарламалық қамтамасыз етуді әзірлеуді оқып, білімімді оқу жобалары арқылы тереңдетемін."
+      "text1": "Менің атым - Али Естай. Мен KBTU-да «Компьютерлік технологиялар және бағдарламалық қамтамасыз ету» бакалавриат бағдарламасының 3-курс студентімін.",
+      "text2": "IT саласын таңдадым, себебі мектептегі айналамдағылардың бәрі бағдарламалауға қызығатын, ал мектептегі соңғы жылдарымда бұл сала қарқынды дамыды. Бұл мамандықты іштей сезіп таңдадым деуге болады.",
+      "text3": "11-сыныпта бейіндік пәндерім информатика мен математика болды. Информатикадан әлдеқайда күштірек екенімді білгендіктен, жыл бойы математикаға көбірек дайындалдым.",
+      "text4": "Бағдарламалаудың маған ұнайтыны - еркіндік: кодты дұрыс жазсаң, қалаған нәрсеңді жасай аласың. Сондай-ақ бәрі қалай жұмыс істейтінін түсіну маған қызық."
     },
     "education": {
       "title": "Білім",
@@ -48,7 +50,7 @@ const translations = {
       "s4": { "name": "Calculus 2", "desc": "Жоғары деңгейдегі интегралдар, қатарлар және бірнеше айнымалы функциялар." },
       "s5": { "name": "Linear Algebra for Engineers", "desc": "Матрицалар, векторлар, сызықтық теңдеулер жүйелері және олардың инженерлік қолданылуы." },
       "s6": { "name": "Information and Communication Technology", "desc": "Компьютер негіздері, кеңселік құралдар, желілер және интернет-технологиялар." },
-      "s7": { "name": "Discrete Structures", "desc": "Логика, жиындар, графтар және комбинаторика — информатиканың математикалық негізі." },
+      "s7": { "name": "Discrete Structures", "desc": "Логика, жиындар, графтар және комбинаторика - информатиканың математикалық негізі." },
       "s8": { "name": "Statistics", "desc": "Деректерді жинау және талдау, ықтималдық және статистикалық әдістер." },
       "s9": { "name": "Databases", "desc": "Реляциялық деректер моделі, SQL тілі және деректер қорын жобалау." },
       "s10": { "name": "Algorithms and Data Structures", "desc": "Классикалық алгоритмдер, күрделілікті бағалау және негізгі деректер құрылымдары." },
@@ -76,7 +78,7 @@ const translations = {
       },
       "p4": {
         "title": "Smart Campus: код және low-code",
-        "desc": "Бір функция екі рет жасалды — кодта және Google Sheets-те, 8 ортақ тестпен тексерілді; еңбек шығыны мен қауіпсіздік бойынша салыстыру.",
+        "desc": "Бір функция екі рет жасалды - кодта және Google Sheets-те, 8 ортақ тестпен тексерілді; еңбек шығыны мен қауіпсіздік бойынша салыстыру.",
         "tech": "React, TypeScript, Google Sheets"
       },
       "p5": {
@@ -88,16 +90,18 @@ const translations = {
     "achievements": {
       "title": "Жетістіктер мен хобби",
       "listTitle": "Жетістіктер",
-      "a1": "Информатика бойынша қалалық олимпиадада 2-орын",
-      "a2": "Шахматтан бірінші спорт разряды",
+      "a1": "Шахматтан бірінші разряд. Шахматқа бала кезімнен қызығамын: бұл әрі қарапайым, әрі күрделі ойындардың бірі.",
+      "a2": "Жүзу - бала кезімнен, әуесқой деңгейде.",
+      "a3": "Бастауыш сыныптарда ментальді арифметика - курсты аяқтағаны туралы сертификат.",
+      "a4": "Жоғары сыныптарда алғашқы ақшамды таптым: танымал брендтердің киімдерін АҚШ-тан тапсырыс беріп, Қазақстанда қайта саттым.",
+      "a5": "2-курста логист болып жұмыс істедім, бірақ жұмыс оқуыма кедергі болғандықтан, ұзақ істемедім.",
       "hobbiesTitle": "Хобби",
-      "h1": "Атпен жүру",
-      "h2": "Гольф",
-      "h3": "Компьютерлік ойындар"
+      "h1": "Атпен жүру - 11-сыныптың соңынан бастап, әуесқой деңгейде.",
+      "h2": "Гольф - 1-курстың соңынан бастап: отбасымызбен көшкеннен кейін гольф-клубқа жақын тұрдық, достарыммен байқап көрдік, маған ұнады."
     },
     "plans": {
       "title": "Болашақ жоспарлар",
-      "text": "Германияда магистратураға түсуді жоспарлап отырмын."
+      "text": "Қазір басты мақсатым - 3-курсты бітіру. 4-курста ағамның IT-компаниясында жұмыс істеуді жоспарлап отырмын. Содан кейін Германияда «бағдарламалық қамтамасыз етуді әзірлеу және инженерия» бағыты бойынша магистратураға түскім келеді, себебі онда IT саласы мықты. Елге оралған соң өз ісімді ашып, қатар ағамның компаниясында жұмыс істегім келеді."
     },
     "contacts": {
       "title": "Байланыстар",
@@ -113,8 +117,8 @@ const translations = {
 
   ru: {
     "meta": {
-      "title": "Али Естай — персональный сайт",
-      "description": "Персональный сайт Али Естая — студента KBTU: образование, предметы, учебные проекты, достижения и контакты."
+      "title": "Али Естай - персональный сайт",
+      "description": "Персональный сайт Али Естая - студента KBTU: образование, предметы, учебные проекты, достижения и контакты."
     },
     "header": { "name": "Yestay Ali" },
     "hero": {
@@ -141,7 +145,9 @@ const translations = {
     "about": {
       "title": "Обо мне",
       "text1": "Меня зовут Али Естай. Я студент 3 курса KBTU по программе бакалавриата «Компьютерные технологии и программное обеспечение».",
-      "text2": "Я изучаю разработку программного обеспечения и закрепляю знания в учебных проектах."
+      "text2": "IT я выбрал, потому что всё моё школьное окружение интересовалось программированием, а в мои последние школьные годы эта сфера стремительно росла. Можно сказать, что я выбрал эту специальность на подсознательном уровне.",
+      "text3": "В 11 классе профильными предметами у меня были информатика и математика. Весь год я больше готовился к математике, понимая, что информатика у меня намного сильнее.",
+      "text4": "В программировании мне нравится свобода действий: можно создать что угодно, главное - правильно написать код. А ещё мне увлекательно разбираться, как всё устроено."
     },
     "education": {
       "title": "Образование",
@@ -159,7 +165,7 @@ const translations = {
       "s4": { "name": "Calculus 2", "desc": "Интегралы более высокого уровня, ряды и функции нескольких переменных." },
       "s5": { "name": "Linear Algebra for Engineers", "desc": "Матрицы, векторы и системы линейных уравнений с инженерными приложениями." },
       "s6": { "name": "Information and Communication Technology", "desc": "Основы устройства компьютеров, офисные инструменты, сети и интернет-технологии." },
-      "s7": { "name": "Discrete Structures", "desc": "Логика, множества, графы и комбинаторика — математическая основа информатики." },
+      "s7": { "name": "Discrete Structures", "desc": "Логика, множества, графы и комбинаторика - математическая основа информатики." },
       "s8": { "name": "Statistics", "desc": "Сбор и анализ данных, вероятность и статистические методы." },
       "s9": { "name": "Databases", "desc": "Реляционные модели данных, язык SQL и проектирование баз данных." },
       "s10": { "name": "Algorithms and Data Structures", "desc": "Классические алгоритмы, оценка сложности и основные структуры данных." },
@@ -187,7 +193,7 @@ const translations = {
       },
       "p4": {
         "title": "Smart Campus: код против low-code",
-        "desc": "Одна и та же функция, реализованная дважды — в коде и в Google Sheets, проверенная 8 общими тестами; сравнение по трудозатратам и безопасности.",
+        "desc": "Одна и та же функция, реализованная дважды - в коде и в Google Sheets, проверенная 8 общими тестами; сравнение по трудозатратам и безопасности.",
         "tech": "React, TypeScript, Google Sheets"
       },
       "p5": {
@@ -199,16 +205,18 @@ const translations = {
     "achievements": {
       "title": "Достижения и хобби",
       "listTitle": "Достижения",
-      "a1": "2-е место на городской олимпиаде по информатике",
-      "a2": "Первый спортивный разряд по шахматам",
+      "a1": "Первый разряд по шахматам. Шахматами увлекаюсь с детства: это одна из немногих игр, которая одновременно простая и сложная.",
+      "a2": "Плавание - с детства, на любительском уровне.",
+      "a3": "Ментальная арифметика в младших классах - сертификат об окончании курса.",
+      "a4": "В старших классах заработал первые деньги: заказывал одежду известных брендов из США и перепродавал её в Казахстане.",
+      "a5": "На 2 курсе работал логистом, но недолго, так как работа мешала учёбе.",
       "hobbiesTitle": "Хобби",
-      "h1": "Верховая езда",
-      "h2": "Гольф",
-      "h3": "Компьютерные игры"
+      "h1": "Верховая езда - с конца 11 класса, на любительском уровне.",
+      "h2": "Гольф - с конца 1 курса: после переезда мы с семьёй жили недалеко от гольф-клуба, решили попробовать с друзьями, и мне понравилось."
     },
     "plans": {
       "title": "Планы на будущее",
-      "text": "Планирую поступить в магистратуру в Германии."
+      "text": "Сейчас моя главная цель - окончить 3 курс. На 4 курсе я планирую работать в IT-компании моего дяди. Затем хочу поступить в магистратуру в Германии по направлению «разработка и инженерия программного обеспечения», потому что там сильное IT-направление. Вернувшись, хочу открыть своё дело и параллельно работать в компании дяди."
     },
     "contacts": {
       "title": "Контакты",
@@ -224,7 +232,7 @@ const translations = {
 
   en: {
     "meta": {
-      "title": "Yestay Ali — personal website",
+      "title": "Yestay Ali - personal website",
       "description": "Personal website of Yestay Ali, a KBTU student: education, completed subjects, course projects, achievements and contacts."
     },
     "header": { "name": "Yestay Ali" },
@@ -252,7 +260,9 @@ const translations = {
     "about": {
       "title": "About me",
       "text1": "My name is Yestay Ali. I am a 3rd-year student at KBTU, in the bachelor program “Computer technologies and software”.",
-      "text2": "I study software development and strengthen my knowledge through course projects."
+      "text2": "I chose IT because everyone around me at school was interested in programming, and in my last school years the field was growing fast. You could say I chose this major subconsciously.",
+      "text3": "In 11th grade my specialised subjects were informatics and mathematics. I spent the whole year preparing for mathematics, knowing that I was much stronger in informatics.",
+      "text4": "What I like about programming is the freedom: you can create anything you want, as long as you write the code correctly. I also find it exciting to figure out how things work."
     },
     "education": {
       "title": "Education",
@@ -270,7 +280,7 @@ const translations = {
       "s4": { "name": "Calculus 2", "desc": "Advanced integration, series and functions of several variables." },
       "s5": { "name": "Linear Algebra for Engineers", "desc": "Matrices, vectors and systems of linear equations with engineering applications." },
       "s6": { "name": "Information and Communication Technology", "desc": "Computer basics, office tools, networks and internet technologies." },
-      "s7": { "name": "Discrete Structures", "desc": "Logic, sets, graphs and combinatorics — the mathematical basis of computer science." },
+      "s7": { "name": "Discrete Structures", "desc": "Logic, sets, graphs and combinatorics - the mathematical basis of computer science." },
       "s8": { "name": "Statistics", "desc": "Collecting and analysing data, probability and statistical methods." },
       "s9": { "name": "Databases", "desc": "Relational data models, SQL and database design." },
       "s10": { "name": "Algorithms and Data Structures", "desc": "Classic algorithms, complexity analysis and core data structures." },
@@ -310,16 +320,18 @@ const translations = {
     "achievements": {
       "title": "Achievements and hobbies",
       "listTitle": "Achievements",
-      "a1": "2nd place in a city olympiad in informatics",
-      "a2": "First category (sports rank) in chess",
+      "a1": "First category in chess. I have played chess since childhood: it is one of the few games that is simple and complex at the same time.",
+      "a2": "Swimming - since childhood, at an amateur level.",
+      "a3": "Mental arithmetic in primary school - a certificate of course completion.",
+      "a4": "In high school I earned my first money: I ordered clothes of well-known brands from the USA and resold them in Kazakhstan.",
+      "a5": "In my 2nd year I worked as a logistics specialist, but not for long, because the job got in the way of my studies.",
       "hobbiesTitle": "Hobbies",
-      "h1": "Horse riding",
-      "h2": "Golf",
-      "h3": "Computer games"
+      "h1": "Horse riding - since the end of 11th grade, at an amateur level.",
+      "h2": "Golf - since the end of my 1st year: after my family moved, we lived near a golf club; my friends and I decided to try it, and I liked it."
     },
     "plans": {
       "title": "Future plans",
-      "text": "I plan to apply for a master's degree in Germany."
+      "text": "Right now my main goal is to finish my 3rd year. In my 4th year I plan to work at my uncle's IT company. After that I want to apply for a master's degree in Germany in software development and engineering, because IT is strong there. When I come back, I want to start my own business and keep working at my uncle's company at the same time."
     },
     "contacts": {
       "title": "Contacts",

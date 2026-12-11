@@ -114,7 +114,7 @@ is optional: a question you asked me, and the answer, if any.
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | adb503a | | First version of sections 1–3: baseline, 10 FR, 7 NFR, 6 user stories with acceptance criteria, backlog in two iterations, content inventory, personal details, privacy risks and contact method |
 | CP2 Design | 2026-12-11 |53d54f7 | | Section 4: sitemap, desktop and mobile wireframes, use-case and component diagrams in PlantUML, architecture with the language switch, two design decisions |
-| CP3 Prototype | | | | |
+| CP3 Prototype | 2026-12-11 | b830f2b | | First version from Bolt.new committed unchanged (bd28dff), clean-up of the generated code, Copilot fixes for the menu and the header, a hero block, project tags, an education timeline, a back-to-top button; a space-to-ground background was tried and reverted; more texts about me |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
 
@@ -138,6 +138,8 @@ language version exists (`n/a` for an image without text).
 | Contacts: GitHub profile link and university e-mail | yes | yes | yes | My GitHub account and my KBTU email; owner: me | My own accounts |
 | Privacy statement (text) | yes | yes | yes | Written by me; owner: me | My own content |
 | Translations into Kazakh and Russian | yes | yes | n/a | Machine translation, reviewed by me | My own content |
+| Past work experience (clothing resale in high school, a short logistics job) | public | Shows my real experience; no employer names or income figures |
+| Family details (my uncle's IT company, our family move) | public | Explains my plans and hobbies; no names or addresses |
 
 ### 3.2 Personal details
 
@@ -182,6 +184,7 @@ Contact is only through links: my GitHub profile (YestayyAli) and my university 
 ```text
 index.html (one page, default language: Russian)
 ├── Header: name, menu (☰ on a phone), language switch KK | RU | EN
+├── Hero: my name and a one-line subtitle
 ├── #about        About me
 ├── #education    Education
 ├── #subjects     Completed subjects
@@ -190,6 +193,7 @@ index.html (one page, default language: Russian)
 ├── #plans        Future plans
 ├── #contacts     Contacts
 └── Footer: privacy statement
+    + a back-to-top button at the bottom right
 ```
 
 | Wireframe | File in `design/` |

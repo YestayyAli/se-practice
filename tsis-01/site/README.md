@@ -4,10 +4,6 @@ A one-page personal website for Yestay Ali, a 3rd-year KBTU student (bachelor pr
 
 The site is available in three languages — Kazakh (KK), Russian (RU, default) and English (EN). All texts live in `js/translations.js`; the chosen language is remembered in the browser's `localStorage` under the key `lang`.
 
-## Visual design
-
-The page background follows a space-to-ground journey: CSS gradients blend the hero, sky, mountain, city, street and soil sections together. Stars and clouds are CSS-only; the mountain range, skyline and street lights are inline decorative SVG in `index.html`. The star twinkle respects the visitor's reduced-motion preference. Content remains on white cards for contrast.
-
 ## Stack
 
 Plain HTML, CSS and vanilla JavaScript. No frameworks, no libraries, no fonts or scripts from CDNs, no build step, no `package.json`.
