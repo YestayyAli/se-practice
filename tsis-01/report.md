@@ -365,12 +365,12 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01 | T-03, T-04, T-14 | PASS |
+| AC-02 | FR-03, FR-08 | T-01 | PASS |
+| AC-03 | FR-02, FR-03 | T-01 | PASS |
+| AC-04 | FR-03, FR-06 | T-01 | PASS |
+| AC-05 | FR-03, NFR-03 | T-01, T-02 | PASS |
+| AC-06 | FR-04 | T-02, T-06 | PASS |
 
 ### 7.2 Executed tests
 
@@ -380,18 +380,20 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | On desktop, click each of the 7 menu items | Every click scrolls to its section; education (KBTU, major, school), subjects with descriptions, achievements and hobbies are shown | Every item scrolled to the right section with its content | PASS | Chrome 158, Windows, local server in Codespaces, desktop |
+| T-02 | navigation (mobile) | DevTools device mode 360 px, open the ☰ menu, click "Contacts" | The menu opens, the page scrolls to Contacts, the menu closes | As expected | PASS | Chrome 158, DevTools device mode 360 px |
+| T-03 | language switching | Scroll to "Projects", click KK, then RU, then EN | All texts change to the chosen language and the visitor stays in "Projects" | The texts changed, but the header scrolled away, so I had to scroll to the top to change the language and back down to "Projects" | FAIL | Chrome 158, Windows, desktop |
+| T-04 | language switching | Choose KK, reload the page, look at the <html> tag in DevTools → Elements | After the reload the site stays in Kazakh; <html lang="kk"> | Stayed in Kazakh; lang="kk" | PASS | Chrome 158, Windows, desktop |
+| T-05 | responsive layout | DevTools device mode 360 px, scroll the whole page | No horizontal scrolling, cards in one column, no cut text | As expected | PASS | Chrome 158, DevTools device mode 360 px |
+| T-06 | links | In Contacts, click the GitHub link and the e-mail link | GitHub opens github.com/YestayyAli; the e-mail link opens a mail program with a_yestay@kbtu.kz | As expected | PASS | Chrome 158, Windows, desktop |
+| T-07 | forms | DevTools Console: document.forms.length | 0 - the site has no forms and collects no visitor data; contact is only through links | 0 | PASS | Chrome 158, Windows, desktop |
+| T-08 | accessibility | Click at the top of the page and press Tab repeatedly | Focus moves through the menu, the language buttons and the links, with a visible focus outline | As expected | PASS | Chrome 158, Windows, desktop |
+| T-09 | accessibility | DevTools → Lighthouse, mobile, Performance, Accessibility, Best Practices, SEO | Accessibility 90 or higher, Performance 80 or higher (NFR-02), no image without alt | Performance 91, Accessibility 100, Best Practices 96, SEO 60 | PASS | Chrome 158 Lighthouse, mobile, local server in Codespaces |
+| T-10 | browser compatibility | Open the site in Microsoft Edge: menu, KK/RU/EN, back-to-top button | Everything works as in Chrome | As expected | PASS | Microsoft Edge, Windows, desktop |
+| T-11 | error handling | Open /404.html, switch KK/RU/EN, click the link back home, look at the Console | "Page not found" in three languages, the link leads home, no console errors | As expected | PASS | Chrome 158, Windows, local server in Codespaces |
+| T-12 | deployed-site | (на CP5) | | | | |
+| T-13 | deployed-site | (на CP5) | | | | |
+| T-14 | language switching (re-test of T-03) | After the sticky-header fix: scroll to "Projects", click KK, RU, EN | The header stays visible; texts change; the visitor stays in "Projects" | As expected | PASS | Chrome 158, Windows, desktop |
 
 ### 7.3 Automated checks
 
@@ -399,10 +401,27 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Lighthouse (Chrome 158 DevTools, mobile) | Performance, accessibility, best practices and SEO of the local page | Performance 91, Accessibility 100, Best Practices 96, SEO 60; the only SEO issue is "Page is blocked from indexing" by the Codespaces header x-robots-tag: noindex, nofollow |
+| W3C Nu HTML Checker (vnu 26.12.10), text input | The HTML of index.html | First run: 0 errors, 21 warnings "Empty heading" (the h3 elements got their text only from JavaScript); after the refactoring (default Russian text in the HTML): 0 errors, 0 warnings |
+| W3C Nu HTML Checker (vnu 26.12.10), text input | The HTML of 404.html | 0 errors, 0 warnings |
 
 ```text
-(paste here)
+Lighthouse, Chrome 158, mobile, https://opulent-zebra-vgq7p9gr577cpxjv-8001.app.github.dev/, 2026-12-11 11:58
+Performance: 91
+Accessibility: 100
+Best Practices: 96
+SEO: 60
+SEO issue: Page is blocked from indexing - x-robots-tag: noindex, nofollow (added by GitHub Codespaces)
+
+W3C Nu HTML Checker, vnu 26.12.10, index.html (first run)
+Errors: 0
+Warnings: 21, all "Empty heading." (h3 with data-i18n, e.g. line 69 education.university, line 93 subjects.s1.name ... line 197 achievements.hobbiesTitle)
+
+W3C Nu HTML Checker, vnu 26.12.10, 404.html
+Document checking completed. No errors or warnings to show.
+
+W3C Nu HTML Checker, vnu 26.12.10, index.html (second run, after the refactoring)
+Document checking completed. No errors or warnings to show.
 ```
 
 ### 7.4 Manual user test
