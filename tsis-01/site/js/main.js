@@ -8,6 +8,7 @@
   var langButtons = Array.prototype.slice.call(document.querySelectorAll(".lang-btn"));
   var menuToggle = document.getElementById("menu-toggle");
   var siteNav = document.getElementById("site-nav");
+  var backToTop = document.getElementById("back-to-top");
   var sections = Array.prototype.slice.call(document.querySelectorAll(".section"));
 
   function t(path) {
@@ -36,6 +37,18 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var value = t(el.getAttribute("data-i18n"));
       if (value !== null) { el.textContent = value; }
+    });
+
+    document.querySelectorAll("[data-i18n-tech]").forEach(function (el) {
+      var value = t(el.getAttribute("data-i18n-tech"));
+      if (value !== null) {
+        el.textContent = "";
+        value.split(", ").forEach(function (technology) {
+          var chip = document.createElement("li");
+          chip.textContent = technology;
+          el.appendChild(chip);
+        });
+      }
     });
 
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
@@ -82,6 +95,18 @@
   siteNav.querySelectorAll(".nav-list a").forEach(function (link) {
     link.addEventListener("click", closeMenu);
   });
+
+  function updateBackToTopVisibility() {
+    backToTop.hidden = window.scrollY < 320;
+  }
+
+  backToTop.addEventListener("click", function () {
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+
+  window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+  updateBackToTopVisibility();
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && siteNav.classList.contains("open")) {

@@ -6,9 +6,6 @@
   <title>Али Естай — персональный сайт</title>
   <meta name="description" content="Персональный сайт Али Естая — студента KBTU: образование, предметы, учебные проекты, достижения и контакты.">
   <link rel="stylesheet" href="css/styles.css">
-  <meta property="og:image" content="https://bolt.new/static/og_default.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
 </head>
 <body>
   <header class="site-header">
@@ -37,6 +34,15 @@
   </header>
 
   <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 data-i18n="header.name">Yestay Ali</h1>
+          <p data-i18n="hero.subtitle"></p>
+        </div>
+      </div>
+    </section>
+
     <section id="about" class="section">
       <div class="container">
         <h2 data-i18n="about.title">Обо мне</h2>
@@ -49,10 +55,30 @@
       <div class="container">
         <h2 data-i18n="education.title">Образование</h2>
         <ul class="edu-list">
-          <li class="edu-main" data-i18n="education.university"></li>
-          <li data-i18n="education.program"></li>
-          <li data-i18n="education.year"></li>
-          <li><span data-i18n="education.schoolLabel"></span> <span data-i18n="education.school"></span></li>
+          <li class="edu-item">
+            <span class="edu-dot" aria-hidden="true"></span>
+            <div class="edu-content">
+              <p><span data-i18n="education.schoolLabel"></span> <span data-i18n="education.school"></span></p>
+            </div>
+          </li>
+          <li class="edu-item">
+            <span class="edu-dot" aria-hidden="true"></span>
+            <div class="edu-content">
+              <h3 data-i18n="education.university"></h3>
+            </div>
+          </li>
+          <li class="edu-item">
+            <span class="edu-dot" aria-hidden="true"></span>
+            <div class="edu-content">
+              <p data-i18n="education.program"></p>
+            </div>
+          </li>
+          <li class="edu-item">
+            <span class="edu-dot" aria-hidden="true"></span>
+            <div class="edu-content">
+              <p data-i18n="education.year"></p>
+            </div>
+          </li>
         </ul>
       </div>
     </section>
@@ -125,27 +151,27 @@
           <article class="card">
             <h3 data-i18n="projects.p1.title"></h3>
             <p data-i18n="projects.p1.desc"></p>
-            <p class="tech" data-i18n="projects.p1.tech"></p>
+            <ul class="tech-list" data-i18n-tech="projects.p1.tech" data-i18n-aria="aria.technologies"></ul>
           </article>
           <article class="card">
             <h3 data-i18n="projects.p2.title"></h3>
             <p data-i18n="projects.p2.desc"></p>
-            <p class="tech" data-i18n="projects.p2.tech"></p>
+            <ul class="tech-list" data-i18n-tech="projects.p2.tech" data-i18n-aria="aria.technologies"></ul>
           </article>
           <article class="card">
             <h3 data-i18n="projects.p3.title"></h3>
             <p data-i18n="projects.p3.desc"></p>
-            <p class="tech" data-i18n="projects.p3.tech"></p>
+            <ul class="tech-list" data-i18n-tech="projects.p3.tech" data-i18n-aria="aria.technologies"></ul>
           </article>
           <article class="card">
             <h3 data-i18n="projects.p4.title"></h3>
             <p data-i18n="projects.p4.desc"></p>
-            <p class="tech" data-i18n="projects.p4.tech"></p>
+            <ul class="tech-list" data-i18n-tech="projects.p4.tech" data-i18n-aria="aria.technologies"></ul>
           </article>
           <article class="card">
             <h3 data-i18n="projects.p5.title"></h3>
             <p data-i18n="projects.p5.desc"></p>
-            <p class="tech" data-i18n="projects.p5.tech"></p>
+            <ul class="tech-list" data-i18n-tech="projects.p5.tech" data-i18n-aria="aria.technologies"></ul>
           </article>
         </div>
       </div>
@@ -204,6 +230,11 @@
       <p data-i18n="footer.privacy"></p>
     </div>
   </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" data-i18n-aria="aria.backToTop"
+          aria-label="Вернуться наверх" hidden>
+    <span aria-hidden="true">↑</span>
+  </button>
 
   <script src="js/translations.js"></script>
   <script src="js/main.js"></script>

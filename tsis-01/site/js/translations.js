@@ -6,12 +6,17 @@ const translations = {
       "description": "Али Естайдың жеке сайты — KBTU студенты: білім, өтілген пәндер, оқу жобалары, жетістіктер және байланыстар."
     },
     "header": { "name": "Yestay Ali" },
+    "hero": {
+      "subtitle": "KBTU-да 3-курс студенті · Компьютерлік технологиялар және бағдарламалық қамтамасыз ету"
+    },
     "lang": { "kk": "KK", "ru": "RU", "en": "EN" },
     "aria": {
       "mainNav": "Негізгі навигация",
       "langSwitch": "Тіл таңдауы",
       "menuOpen": "Мәзірді ашу",
-      "menuClose": "Мәзірді жабу"
+      "menuClose": "Мәзірді жабу",
+      "technologies": "Технологиялар",
+      "backToTop": "Жоғарыға қайту"
     },
     "nav": {
       "about": "Мен туралы",
@@ -112,12 +117,17 @@ const translations = {
       "description": "Персональный сайт Али Естая — студента KBTU: образование, предметы, учебные проекты, достижения и контакты."
     },
     "header": { "name": "Yestay Ali" },
+    "hero": {
+      "subtitle": "Студент 3-го курса KBTU · Компьютерные технологии и программное обеспечение"
+    },
     "lang": { "kk": "KK", "ru": "RU", "en": "EN" },
     "aria": {
       "mainNav": "Основная навигация",
       "langSwitch": "Выбор языка",
       "menuOpen": "Открыть меню",
-      "menuClose": "Закрыть меню"
+      "menuClose": "Закрыть меню",
+      "technologies": "Технологии",
+      "backToTop": "Вернуться наверх"
     },
     "nav": {
       "about": "Обо мне",
@@ -218,12 +228,17 @@ const translations = {
       "description": "Personal website of Yestay Ali, a KBTU student: education, completed subjects, course projects, achievements and contacts."
     },
     "header": { "name": "Yestay Ali" },
+    "hero": {
+      "subtitle": "3rd-year student at KBTU · Computer technologies and software"
+    },
     "lang": { "kk": "KK", "ru": "RU", "en": "EN" },
     "aria": {
       "mainNav": "Main navigation",
       "langSwitch": "Language selection",
       "menuOpen": "Open menu",
-      "menuClose": "Close menu"
+      "menuClose": "Close menu",
+      "technologies": "Technologies",
+      "backToTop": "Back to top"
     },
     "nav": {
       "about": "About me",

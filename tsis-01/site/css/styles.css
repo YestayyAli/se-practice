@@ -174,6 +174,26 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
+.hero {
+  padding: 72px 0;
+  background: linear-gradient(120deg, #e8eefb 0%, #f6f7f9 68%, #ffffff 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-copy h1 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.hero-copy > p {
+  margin-bottom: 20px;
+  color: var(--text);
+  font-size: 1.0625rem;
+}
+
 .section .container {
   opacity: 0;
   transform: translateY(12px);
@@ -189,19 +209,6 @@ h2 {
   font-size: 1.625rem;
   line-height: 1.2;
   margin: 0 0 20px;
-  padding-bottom: 10px;
-  border-bottom: 3px solid var(--accent-soft);
-  position: relative;
-}
-
-h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -3px;
-  width: 56px;
-  height: 3px;
-  background: var(--accent);
 }
 
 h3 {
@@ -222,13 +229,25 @@ p:last-child {
 /* Education */
 
 .edu-list {
+  position: relative;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 28px;
   list-style: none;
   max-width: 640px;
 }
 
-.edu-list li {
+.edu-list::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 8px;
+  width: 2px;
+  background: var(--accent-soft);
+}
+
+.edu-item {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -236,12 +255,32 @@ p:last-child {
   padding: 14px 18px;
   margin-bottom: 10px;
   color: var(--muted);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.edu-list li.edu-main {
-  font-weight: 700;
-  font-size: 1.0625rem;
+.edu-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.edu-dot {
+  position: absolute;
+  top: 21px;
+  left: -27px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.edu-content h3 {
   color: var(--text);
+}
+
+.edu-content p {
+  margin: 0;
 }
 
 /* Cards */
@@ -281,13 +320,21 @@ p:last-child {
   font-size: 0.9375rem;
 }
 
-.tech {
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech-list li {
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--accent-dark);
   background: var(--accent-soft);
   border-radius: 999px;
-  display: inline-block;
   padding: 3px 10px;
 }
 
@@ -318,6 +365,16 @@ p:last-child {
   margin-bottom: 0;
 }
 
+.card .tech-list {
+  margin: 12px 0 0;
+  padding: 0;
+  color: var(--accent-dark);
+}
+
+.card .tech-list li {
+  margin: 0;
+}
+
 /* Contacts */
 
 .contacts-list {
@@ -342,6 +399,34 @@ p:last-child {
 
 .contacts-list a:hover {
   border-bottom-color: var(--accent);
+}
+
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 11;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: var(--shadow-hover);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.back-to-top:hover {
+  background: var(--accent-dark);
+}
+
+.back-to-top[hidden] {
+  display: none;
 }
 
 /* Footer */
@@ -377,6 +462,7 @@ button:focus-visible {
 
   .section .container,
   .card,
+  .edu-item,
   .nav-list a,
   .lang-btn,
   .contacts-list a {
@@ -385,6 +471,11 @@ button:focus-visible {
 
   .section .container {
     opacity: 1;
+    transform: none;
+  }
+
+  .card:hover,
+  .edu-item:hover {
     transform: none;
   }
 }
@@ -448,6 +539,18 @@ button:focus-visible {
 }
 
 @media (max-width: 767px) {
+  .hero {
+    padding: 48px 0;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .hero-copy > p {
+    font-size: 0.9375rem;
+  }
+
   .section {
     padding: 40px 0;
   }
@@ -456,5 +559,12 @@ button:focus-visible {
   .projects-grid,
   .subjects-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
   }
 }
