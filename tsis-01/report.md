@@ -365,7 +365,7 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | FR-01 | T-03, T-04, T-14 | PASS |
+| AC-01 | FR-01 | T-04, T-14 (T-03 failed before the sticky-header fix) | PASS |
 | AC-02 | FR-03, FR-08 | T-01 | PASS |
 | AC-03 | FR-02, FR-03 | T-01 | PASS |
 | AC-04 | FR-03, FR-06 | T-01 | PASS |
@@ -394,6 +394,7 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-12 | deployed-site | (на CP5) | | | | |
 | T-13 | deployed-site | (на CP5) | | | | |
 | T-14 | language switching (re-test of T-03) | After the sticky-header fix: scroll to "Projects", click KK, RU, EN | The header stays visible; texts change; the visitor stays in "Projects" | As expected | PASS | Chrome 158, Windows, desktop |
+| T-15 | error handling (no JavaScript) | DevTools → Disable JavaScript, reload the page, scroll it; then enable JavaScript again | All sections are visible with the Russian default text; the language switch cannot work without JavaScript | All sections were visible in Russian; the language buttons did nothing | PASS | Chrome 158, Windows, JavaScript disabled in DevTools |
 
 ### 7.3 Automated checks
 
@@ -442,6 +443,7 @@ With at least one other person. Their role, not their name.
 | Authentication (`none`, or the threat model) | | |
 | Graceful failure | | |
 | Backup of source files | | |
+| Graceful failure | handled | A custom 404 page in three languages (T-11); all sections stay visible without JavaScript, in Russian (T-15); js/main.js checks every element for null; localStorage is wrapped in try/catch |
 
 ---
 
@@ -478,11 +480,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | .htaccess has no redirect from http to https, which conflicts with NFR-01 | accepted | NFR-01 says the site opens only over HTTPS | Redirect added to site/.htaccess in commit ba80bf9; to be checked on the deployed site (http:// → https://) |
+| 2 | Add back "2nd place in a city olympiad in informatics" and remove the new achievements | rejected | The reviewer used the old first prompt in section 5.1 as the requirement; I removed the olympiad myself and the new achievements are my real facts (section 3) | site/js/translations.js keeps my current achievements; the facts are listed in section 3 |
+| 3 | Remove the Russian fallback text from index.html, because texts are duplicated in HTML and in translations.js | corrected | Removing it would bring back the 21 "Empty heading" warnings and an empty page without JavaScript; instead I documented the rule that both places must change together | Rule added to site/AGENTS.md in commit ba80bf9; W3C second run: 0 errors, 0 warnings (section 7.3) |
+| 4 | Sections start with opacity: 0, so without JavaScript the page looks empty | accepted | A visitor without JavaScript must still see the content | Sections are hidden only under the .js class added by js/main.js (commit ba80bf9); test T-15 PASS |
+| 5 | overflow-x: clip hides overflow instead of fixing it | accepted | The 360 px layout must fit without clipping (NFR-06) | overflow-x: clip removed in commit ba80bf9; T-05 re-run at 360 px: no horizontal scrolling |
+| 6 | In section 7.1, AC-01 points to the failed test T-03 | accepted | The passing evidence for AC-01 is T-04 and the re-test T-14 | Section 7.1, row AC-01 changed to "T-04, T-14" |
 
 ---
 
