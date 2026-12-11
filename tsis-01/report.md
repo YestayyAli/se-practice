@@ -406,6 +406,7 @@ The tool, what it checked, and its real output or score.
 | Lighthouse (Chrome 158 DevTools, mobile) | Performance, accessibility, best practices and SEO of the local page | Performance 91, Accessibility 100, Best Practices 96, SEO 60; the only SEO issue is "Page is blocked from indexing" by the Codespaces header x-robots-tag: noindex, nofollow |
 | W3C Nu HTML Checker (vnu 26.12.10), text input | The HTML of index.html | First run: 0 errors, 21 warnings "Empty heading" (the h3 elements got their text only from JavaScript); after the refactoring (default Russian text in the HTML): 0 errors, 0 warnings |
 | W3C Nu HTML Checker (vnu 26.12.10), text input | The HTML of 404.html | 0 errors, 0 warnings |
+| Lighthouse (Chrome 158 DevTools, mobile) | The deployed site https://yestay-ali.free.nf | Performance 100, Accessibility 100, Best Practices 100, SEO 100; Lighthouse warned that InfinityFree redirected ?i=1 to ?i=2 (the host's anti-bot check) |
 
 ```text
 Lighthouse, Chrome 158, mobile, https://opulent-zebra-vgq7p9gr577cpxjv-8001.app.github.dev/, 2026-12-11 11:58
@@ -424,6 +425,12 @@ Document checking completed. No errors or warnings to show.
 
 W3C Nu HTML Checker, vnu 26.12.10, index.html (second run, after the refactoring)
 Document checking completed. No errors or warnings to show.
+Lighthouse, Chrome 158, mobile, https://yestay-ali.free.nf/?i=2, 2026-12-11 15:09
+Performance: 100
+Accessibility: 100
+Best Practices: 100
+SEO: 100
+Warning: The page may not be loading as expected because your test URL (https://yestay-ali.free.nf/?i=1) was redirected to https://yestay-ali.free.nf/?i=2.
 ```
 
 ### 7.4 Manual user test
@@ -444,7 +451,6 @@ With at least one other person. Their role, not their name.
 | Authentication (`none`, or the threat model) | none | Public static site with no login, no accounts and no database |
 | Graceful failure | handled | A custom 404 page in three languages (T-11, T-13); all sections stay visible without JavaScript, in Russian (T-15); js/main.js checks every element for null; localStorage is wrapped in try/catch |
 | Backup of source files | handled | All source files are in the GitHub repository YestayyAli/se-practice, branch tsis-01; the hosting holds only a copy |
-Russian (T-15); js/main.js checks every element for null; localStorage is wrapped in try/catch |
 
 ---
 
@@ -496,12 +502,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | https://yestay-ali.free.nf |
+| Final commit | f9da98c |
+| Release tag | tsis-01-release |
+| Launch date | 2026-12-11 |
+| Hosting limitations | InfinityFree free plan: free subdomain only, shared SSL only (custom SSL is not supported for free subdomains), an anti-bot check that adds ?i=1 or ?i=2 to the address on the first visit, files uploaded by hand through the File Manager, no automatic deploy from GitHub |
+| Known limitations | Without JavaScript the site is shown only in Russian and the language buttons do nothing (T-15); the site has no favicon; the Kazakh texts were checked only by me, not by a native editor |
 
 ### 9.2 Checks on the deployed site
 
@@ -509,11 +515,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | PASS | KK, RU and EN switch all texts; the choice stays after reload; Kazakh letters shown correctly (T-12, evidence/lang-kk.png, lang-ru.png, lang-en.png) |
+| Every navigation path | PASS | All 7 menu items on desktop and the ☰ menu at 360 px scroll to their sections; /abc opens the custom 404 page and its link leads home (T-13, T-16) |
+| Every asset (images, fonts, styles) | PASS | index, styles.css, translations.js and main.js load with status 200, no console errors after the favicon fix (T-16); the site has no image or font files |
+| Every form | PASS | The site has no forms (T-07); contact is only through links |
+| Mobile layout | PASS | At 360 px no horizontal scrolling, the ☰ menu works (T-16, evidence/launch-mobile.png) |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
