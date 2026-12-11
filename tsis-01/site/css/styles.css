@@ -62,6 +62,8 @@ body {
   gap: 16px;
   min-height: 64px;
   position: relative;
+  max-width: none;
+  padding: 0 24px;
 }
 
 .brand {
@@ -94,6 +96,7 @@ body {
   padding: 6px 2px;
   border-bottom: 2px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
 }
 
 .nav-list a:hover {
@@ -141,6 +144,21 @@ body {
   border-radius: 8px;
   padding: 8px 12px;
   cursor: pointer;
+}
+
+@media (min-width: 1200px) {
+  .site-nav {
+    flex: 1;
+  }
+
+  .nav-list {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .lang-switch {
+    flex-shrink: 0;
+  }
 }
 
 /* Sections */
@@ -379,7 +397,7 @@ button:focus-visible {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1199px) {
   .menu-toggle {
     display: inline-flex;
     align-items: center;
@@ -427,7 +445,9 @@ button:focus-visible {
     padding-top: 8px;
     border-top: 1px solid var(--border);
   }
+}
 
+@media (max-width: 767px) {
   .section {
     padding: 40px 0;
   }
