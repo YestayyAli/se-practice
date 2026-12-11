@@ -453,10 +453,10 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | The first Bolt.new prompt contained my FR and NFR, the acceptance criteria AC-01 to AC-06 and all facts about me (section 5.1); every Copilot prompt named the requirement or the failed test it was about |
+| Repository map | The first prompt listed the exact files to create (index.html, css/styles.css, js/translations.js, js/main.js, README.md, AGENTS.md); site/AGENTS.md describes the structure for every later AI session |
+| Constraints | Plain HTML, CSS and JavaScript, no frameworks, no build step, no external libraries or CDNs, free InfinityFree hosting, all texts in one file, Russian by default, no invented facts |
+| Relevant files | In each Copilot prompt I named the only files it was allowed to change (for example "only tsis-01/site/css/styles.css") and the files it must not touch |
 
 ### 8.2 The agentic review
 
@@ -464,7 +464,12 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-(paste here)
+You are a read-only code reviewer. Do not create, change or delete any files. Review my personal website in tsis-01/site (index.html, 404.html, .htaccess, css/styles.css, js/main.js, js/translations.js, AGENTS.md) against:
+1. My requirements in tsis-01/report.md sections 2.2 and 2.3 (FR-01 to FR-10, NFR-01 to NFR-07, acceptance criteria AC-01 to AC-06): is anything missing or wrong?
+2. Security: HTTPS-only links, no secrets, no personal data that should not be public (no phone, address or student ID), safe use of localStorage, no unsafe innerHTML.
+3. Accessibility: semantic HTML, headings, focus styles, aria attributes, contrast, the lang attribute, keyboard use of the menu and the language switch.
+4. Maintainability: duplicated code or texts, unused CSS or JS, clarity of js/main.js, consistency of the keys in js/translations.js across kk, ru and en.
+Give a numbered list of concrete suggestions. For each: the file and line, the problem, the suggested change, and how sure you are.
 ```
 
 ### 8.3 Suggestions and decisions

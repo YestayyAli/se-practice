@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  document.documentElement.classList.add("js");
+
   var LANG_KEY = "lang";
   var DEFAULT_LANG = "ru";
   var currentLang = DEFAULT_LANG;

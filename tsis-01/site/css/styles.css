@@ -23,12 +23,6 @@ html {
   scroll-padding-top: 80px;
 }
 
-html,
-body {
-  max-width: 100%;
-  overflow-x: clip;
-}
-
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -200,13 +194,13 @@ body {
   font-size: 1.0625rem;
 }
 
-.section .container {
+.js .section .container {
   opacity: 0;
   transform: translateY(12px);
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.section.in-view .container {
+.js .section.in-view .container {
   opacity: 1;
   transform: none;
 }
@@ -466,7 +460,7 @@ button:focus-visible {
     scroll-behavior: auto;
   }
 
-  .section .container,
+  .js .section .container,
   .card,
   .edu-item,
   .nav-list a,
@@ -475,7 +469,7 @@ button:focus-visible {
     transition: none;
   }
 
-  .section .container {
+  .js .section .container {
     opacity: 1;
     transform: none;
   }

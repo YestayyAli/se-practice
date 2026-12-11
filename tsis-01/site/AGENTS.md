@@ -2,7 +2,7 @@
 
 ## Scope
 
-This repository is a static, one-page personal website for Yestay Ali (3rd-year KBTU student, bachelor program "Computer technologies and software"). It is hosted as plain static files (e.g. on InfinityFree over HTTPS). Do not turn it into an app, add a backend, or add pages beyond the single `index.html`.
+This repository is a static personal website for Yestay Ali (3rd-year KBTU student, bachelor program "Computer technologies and software"). It is hosted as plain static files (e.g. on InfinityFree over HTTPS). Do not turn it into an app or add a backend.
 
 ## Commands
 
@@ -14,8 +14,9 @@ There is no build step, no package manager and no test runner.
 ## Conventions (hard rules)
 
 - Plain HTML, CSS and vanilla JavaScript only. No React or any framework, no npm, no `package.json`, no build step, no CSS framework, no external libraries, fonts or CDNs.
-- Keep the file set exactly: `index.html`, `css/styles.css`, `js/translations.js`, `js/main.js`, `README.md`, `AGENTS.md`.
-- ALL visible texts — headings, paragraphs, navigation labels, buttons, aria-labels, the `<title>` and the meta description — come from `js/translations.js` via `data-i18n` / `data-i18n-aria` keys. Never hard-code the same text in three languages in the HTML, and never add user-facing text outside `js/translations.js`.
+- Keep the file set exactly: `index.html`, `404.html`, `.htaccess`, `css/styles.css`, `js/translations.js`, `js/main.js`, `README.md`, `AGENTS.md`.
+- `js/translations.js` is the source of all texts. `index.html` and `404.html` also contain the Russian text as a fallback for no-JavaScript; when a Russian text changes, update it in both places.
+- Translated visible texts — headings, paragraphs, navigation labels, buttons, aria-labels, the `<title>` and the meta description — come from `js/translations.js` via `data-i18n` / `data-i18n-aria` keys. Never hard-code the same text in three languages in the HTML, and never add user-facing text outside `js/translations.js`.
 - Kazakh texts must use correct Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і).
 - Default language: Russian. The chosen language is stored in localStorage under the key `lang`.
 - Content facts are fixed (KBTU, the listed subjects, the five Smart Campus course projects and the Late Submission Calculator, city olympiad 2nd place in informatics, chess first category, hobbies, master's plans in Germany, GitHub and university e-mail). Do not invent awards, projects, skills, universities or numbers, and do not add placeholder text.
