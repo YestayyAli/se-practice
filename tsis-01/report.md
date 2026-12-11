@@ -116,7 +116,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-11 |53d54f7 | | Section 4: sitemap, desktop and mobile wireframes, use-case and component diagrams in PlantUML, architecture with the language switch, two design decisions |
 | CP3 Prototype | 2026-12-11 | b830f2b | | First version from Bolt.new committed unchanged (bd28dff), clean-up of the generated code, Copilot fixes for the menu and the header, a hero block, project tags, an education timeline, a back-to-top button; a space-to-ground background was tried and reverted; more texts about me |
 | CP4 Quality | 2026-12-11 | 71e926a | | Translation review (name order, Kazakh fix), a 404 page, 15 executed tests with a failed T-03 fixed and re-tested as T-14, Lighthouse and W3C checks, security review, an agentic code review with 4 accepted / 1 corrected / 1 rejected suggestions, AI evidence with eight exchanges |
-| CP5 Launch | | | | |
+| CP5 Launch | 2026-12-11 | c83bc37 | | Deployed the six site files to InfinityFree at https://yestay-ali.free.nf; deployed-site tests T-12 (failed on favicon.ico 404), T-13 and the re-test T-16 after the favicon fix (f9da98c); Lighthouse on the deployed site 100/100/100/100; launch record and deployed checks in section 9; five evidence screenshots; release tag tsis-01-release |
 
 ---
 
@@ -439,7 +439,7 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| Classmate, on his own phone in Safari | Opened https://yestay-ali.free.nf without hints from me, used the ☰ navigation menu, noticed the language switch in the opened menu and switched the whole site to English, then looked for my hobbies, achievements and contacts | He found the hobbies, the achievements and the contacts; in Contacts he noticed the GitHub link and my university e-mail; he found nothing broken or unclear | Nothing needed to be corrected |
 
 ### 7.5 Security and dependability
 
