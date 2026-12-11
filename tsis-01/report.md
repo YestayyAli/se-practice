@@ -115,7 +115,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-11 | adb503a | | First version of sections 1–3: baseline, 10 FR, 7 NFR, 6 user stories with acceptance criteria, backlog in two iterations, content inventory, personal details, privacy risks and contact method |
 | CP2 Design | 2026-12-11 |53d54f7 | | Section 4: sitemap, desktop and mobile wireframes, use-case and component diagrams in PlantUML, architecture with the language switch, two design decisions |
 | CP3 Prototype | 2026-12-11 | b830f2b | | First version from Bolt.new committed unchanged (bd28dff), clean-up of the generated code, Copilot fixes for the menu and the header, a hero block, project tags, an education timeline, a back-to-top button; a space-to-ground background was tried and reverted; more texts about me |
-| CP4 Quality | | | | |
+| CP4 Quality | 2026-12-11 | 71e926a | | Translation review (name order, Kazakh fix), a 404 page, 15 executed tests with a failed T-03 fixed and re-tested as T-14, Lighthouse and W3C checks, security review, an agentic code review with 4 accepted / 1 corrected / 1 rejected suggestions, AI evidence with eight exchanges |
 | CP5 Launch | | | | |
 
 ---
