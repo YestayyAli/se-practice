@@ -353,7 +353,7 @@ first four each at least once. Use the columns of your three languages.
 | How I reviewed the translations (and which tools assisted) | I read every Kazakh and Russian text on the site myself. Bolt.new made the first translations and Claude Opus 5.5 translated my new texts about me. I found that the order of my name differed between the languages and changed it to surname + first name everywhere; in Kazakh I replaced "ағам" with "жездем". |
 | How the switch keeps the visitor on the same page | The site is one page; js/main.js replaces the texts by data-i18n keys without reloading, so the scroll position and the section stay the same; the 404 page uses the same switch |
 | `lang` attribute per language | js/main.js sets <html lang="kk">, <html lang="ru"> or <html lang="en"> on every switch; Russian by default; checked in DevTools → Elements |
-| UTF-8 and Kazakh letters checked on the deployed site | (заполним на CP5, после загрузки на InfinityFree) |
+| UTF-8 and Kazakh letters checked on the deployed site | Checked on https://yestay-ali.free.nf after the upload: with KK selected all Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, і) are shown correctly, no question marks or broken symbols; index.html has <meta charset="UTF-8">; screenshot evidence/lang-kk.png |
 
 ---
 
@@ -391,10 +391,11 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-09 | accessibility | DevTools → Lighthouse, mobile, Performance, Accessibility, Best Practices, SEO | Accessibility 90 or higher, Performance 80 or higher (NFR-02), no image without alt | Performance 91, Accessibility 100, Best Practices 96, SEO 60 | PASS | Chrome 158 Lighthouse, mobile, local server in Codespaces |
 | T-10 | browser compatibility | Open the site in Microsoft Edge: menu, KK/RU/EN, back-to-top button | Everything works as in Chrome | As expected | PASS | Microsoft Edge, Windows, desktop |
 | T-11 | error handling | Open /404.html, switch KK/RU/EN, click the link back home, look at the Console | "Page not found" in three languages, the link leads home, no console errors | As expected | PASS | Chrome 158, Windows, local server in Codespaces |
-| T-12 | deployed-site | (на CP5) | | | | |
-| T-13 | deployed-site | (на CP5) | | | | |
+| T-12 | deployed-site | Open https://yestay-ali.free.nf; check the lock icon; type http://yestay-ali.free.nf; switch KK/RU/EN; DevTools Network (Disable cache) and Console after Ctrl+Shift+R | Lock icon and "Connection is secure"; http:// changes to https://; all texts change; every file loads with status 200; no console errors | HTTPS and the redirect worked, the languages switched and index, styles.css, translations.js and main.js loaded with 200, but favicon.ico returned 404 and showed a red error in the Console | FAIL | Chrome 158, Windows, deployed site on InfinityFree |
+| T-13 | deployed-site | Open https://yestay-ali.free.nf/abc | The custom 404 page with the site header, the language switch and a link back home | The custom "Page not found" page opened with the header, KK/RU/EN and the link home | PASS | Chrome 158, Windows, deployed site on InfinityFree |
 | T-14 | language switching (re-test of T-03) | After the sticky-header fix: scroll to "Projects", click KK, RU, EN | The header stays visible; texts change; the visitor stays in "Projects" | As expected | PASS | Chrome 158, Windows, desktop |
 | T-15 | error handling (no JavaScript) | DevTools → Disable JavaScript, reload the page, scroll it; then enable JavaScript again | All sections are visible with the Russian default text; the language switch cannot work without JavaScript | All sections were visible in Russian; the language buttons did nothing | PASS | Chrome 158, Windows, JavaScript disabled in DevTools |
+| T-16 | deployed-site (re-test of T-12) | After adding <link rel="icon" href="data:,"> to index.html and 404.html (commit f9da98c) and uploading them again: DevTools Network with Disable cache, Ctrl+Shift+R, then device mode 360 px, open ☰ and click a menu item | Only 4 requests, all 200; no console errors; at 360 px no horizontal scrolling and the menu works | 4 requests, all 200, no favicon.ico request and no console errors; at 360 px the menu opened and scrolled to the section | PASS | Chrome 158, Windows, deployed site on InfinityFree, desktop and device mode 360 px |
 
 ### 7.3 Automated checks
 
@@ -437,13 +438,13 @@ With at least one other person. Their role, not their name.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
-| Graceful failure | handled | A custom 404 page in three languages (T-11); all sections stay visible without JavaScript, in Russian (T-15); js/main.js checks every element for null; localStorage is wrapped in try/catch |
+| HTTPS | handled | InfinityFree shared SSL on yestay-ali.free.nf; .htaccess redirects http:// to https:// (commit ba80bf9); checked on the deployed site in T-12 |
+| Input validation | not applicable | The site has no forms and no input fields (T-07); the only stored value is the language code in localStorage, and main.js accepts only kk, ru or en |
+| Secret handling | handled | No passwords, API keys or tokens in the repository or on the site; the InfinityFree and GitHub passwords are not written anywhere in the project |
+| Authentication (`none`, or the threat model) | none | Public static site with no login, no accounts and no database |
+| Graceful failure | handled | A custom 404 page in three languages (T-11, T-13); all sections stay visible without JavaScript, in Russian (T-15); js/main.js checks every element for null; localStorage is wrapped in try/catch |
+| Backup of source files | handled | All source files are in the GitHub repository YestayyAli/se-practice, branch tsis-01; the hosting holds only a copy |
+Russian (T-15); js/main.js checks every element for null; localStorage is wrapped in try/catch |
 
 ---
 
