@@ -112,6 +112,14 @@ const translations = {
     },
     "footer": {
       "privacy": "Сайт жеке деректерді жинамайды және cookies, аналитика немесе жарнаманы қолданбайды; браузердің localStorage-інде тек таңдалған тіл сақталады; телефон нөмірі, үй мекенжайы және студенттік билет нөмірі жарияланбайды."
+    },
+    "notFound": {
+      "title": "Бет табылмады — Али Естайдың жеке сайты",
+      "description": "Сіз іздеген бет табылмады. Ол жоқ немесе басқа мекенжайға көшірілген.",
+      "heading": "Бет табылмады",
+      "message": "Бұл бет жоқ немесе оның мекенжайы өзгертілген.",
+      "home": "Басты бет",
+      "backHome": "Басты бетке оралу"
     }
   },
 
@@ -227,6 +235,14 @@ const translations = {
     },
     "footer": {
       "privacy": "Сайт не собирает персональные данные и не использует cookies, аналитику или рекламу; в localStorage браузера сохраняется только выбранный язык; телефон, домашний адрес и номер студенческого билета не публикуются."
+    },
+    "notFound": {
+      "title": "Страница не найдена — персональный сайт Али Естая",
+      "description": "Запрошенная страница не найдена. Возможно, она не существует или была перемещена.",
+      "heading": "Страница не найдена",
+      "message": "Такой страницы не существует или она была перемещена.",
+      "home": "Главная",
+      "backHome": "Вернуться на главную"
     }
   },
 
@@ -342,6 +358,14 @@ const translations = {
     },
     "footer": {
       "privacy": "This site collects no personal data and uses no cookies, analytics or advertising; only the chosen language is saved in the browser's localStorage; no phone number, home address or student ID is published."
+    },
+    "notFound": {
+      "title": "Page not found — Yestay Ali personal website",
+      "description": "The page you requested could not be found. It may not exist or may have been moved.",
+      "heading": "Page not found",
+      "message": "This page does not exist or may have been moved.",
+      "home": "Home",
+      "backHome": "Back to the home page"
     }
   }
 };

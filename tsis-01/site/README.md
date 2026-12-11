@@ -1,6 +1,6 @@
 # Personal website — Yestay Ali
 
-A one-page personal website for Yestay Ali, a 3rd-year KBTU student (bachelor program "Computer technologies and software"). It presents his education, completed subjects, course projects, achievements and hobbies, future plans and contacts.
+A personal website for Yestay Ali, a 3rd-year KBTU student (bachelor program "Computer technologies and software"). It presents his education, completed subjects, course projects, achievements and hobbies, future plans and contacts, with a custom not-found page.
 
 The site is available in three languages — Kazakh (KK), Russian (RU, default) and English (EN). All texts live in `js/translations.js`; the chosen language is remembered in the browser's `localStorage` under the key `lang`.
 
@@ -11,7 +11,9 @@ Plain HTML, CSS and vanilla JavaScript. No frameworks, no libraries, no fonts or
 ## Files
 
 ```
-index.html          the single page
+index.html          the personal website
+404.html            custom not-found page
+.htaccess           Apache 404 configuration
 css/styles.css      all styles
 js/translations.js  every text of the site in kk / ru / en
 js/main.js          language switch and mobile menu
@@ -40,6 +42,8 @@ then open `http://localhost:8080`.
 ```
 htdocs/
   index.html
+  404.html
+  .htaccess
   css/styles.css
   js/translations.js
   js/main.js
