@@ -541,3 +541,16 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+My first prompt was the creation of a "skeleton". I strictly forbade React, npm and libraries: only HTML, CSS and plain JavaScript, exactly six files, one long page with seven sections, all texts in one file, translations.js, and Russian by default. Making things up was strictly forbidden, so the assistant used only the content I gave it. Later I changed the site: in the achievements I removed one and added four, I removed computer games from the hobbies, and I extended the plans and the "About me" section.
+
+When I switched the language to Russian or Kazakh, the navigation text moved, and so did the language buttons. In Russian and Kazakh the menu labels were longer than in English, and the menu broke on the desktop. I asked Copilot to stretch the header to the full width of the screen to solve this problem. But after the changes the header stopped following me down when I scrolled. I noticed this in test T-03. Then there was the null error on the 404 page. At first I did not notice it, but later I opened the console to make sure that everything worked, and I saw a TypeError there. On the first try Copilot did not add the null checks, and the console showed "TypeError … addEventListener" (main.js:87). I found it in the console, sent Copilot the exact text of the error, and on the second try it fixed the problem.
+
+I ran tests T-01 to T-16. In T-03 I found that the header did not follow me down. In T-12 I checked the site on the hosting and found a favicon 404 error. I also ran a test with a classmate on his phone, and everything went well. I ran Lighthouse twice. In Codespaces the SEO score was 60 and the other scores were above 90, because Codespaces blocks the page from being indexed. On the real site the scores were as expected: 100/100/100/100.
+
+I also changed the background with Copilot. First I explained that I wanted a background going from space down to the ground. Copilot made it, but it looked crooked, so I kept working on it. I asked for six changes: white blocks with the text and the background only on the sides, muted near the text, more clouds, a bigger city and higher mountains. But even after these changes I did not like the result, and my name "Yestay Ali" was dark on the dark space. Then I understood that the background would take much more time, and I reverted everything to the start.
+
+The hardest part for me was running all the tests. While running T-01 to T-16 I found two errors, and fixing them took me quite a lot of time. Checking the Kazakh translation of all the texts was hard too. Nobody was next to me who could help, so I had to check the translation myself.
+
+I think the site still has too little information. It is also too "boring", because it has no background and no extra animation. If I had more time, I would add more content to the site.
+
+I learned to write better prompts. After the failures with the background, I began to understand better what information to give the AI. I also learned more about usability.
