@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="notFound.title">Страница не найдена — персональный сайт Естая Али</title>
+  <meta name="description" data-i18n="notFound.description"
+        content="Запрошенная страница не найдена. Возможно, она не существует или была перемещена.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner not-found-header-inner">
+      <a class="brand" href="/" data-i18n="header.name">Yestay Ali</a>
+      <nav class="nav-list" data-i18n-aria="aria.mainNav" aria-label="Основная навигация">
+        <a href="/" data-i18n="notFound.home">Главная</a>
+      </nav>
+      <div class="lang-switch" role="group" data-i18n-aria="aria.langSwitch" aria-label="Выбор языка">
+        <button type="button" class="lang-btn" data-lang="kk" aria-pressed="false" data-i18n="lang.kk">KK</button>
+        <button type="button" class="lang-btn active" data-lang="ru" aria-pressed="true" data-i18n="lang.ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" data-i18n="lang.en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 data-i18n="notFound.heading">Страница не найдена</h1>
+          <p data-i18n="notFound.message">Такой страницы не существует или она была перемещена.</p>
+          <p><a href="/" data-i18n="notFound.backHome">Вернуться на главную</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/translations.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

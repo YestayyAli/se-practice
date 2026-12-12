@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Естай Али — персональный сайт</title>
+  <meta name="description" content="Персональный сайт Естая Али — студента KBTU: образование, предметы, учебные проекты, достижения и контакты.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#about" data-i18n="header.name">Yestay Ali</a>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="site-nav"
+              data-i18n-aria="aria.menuOpen" aria-label="Открыть меню">☰</button>
+      <nav id="site-nav" class="site-nav" data-i18n-aria="aria.mainNav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#about" data-i18n="nav.about">Обо мне</a></li>
+          <li><a href="#education" data-i18n="nav.education">Образование</a></li>
+          <li><a href="#subjects" data-i18n="nav.subjects">Пройденные предметы</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Проекты</a></li>
+          <li><a href="#achievements" data-i18n="nav.achievements">Достижения и хобби</a></li>
+          <li><a href="#plans" data-i18n="nav.plans">Планы на будущее</a></li>
+          <li><a href="#contacts" data-i18n="nav.contacts">Контакты</a></li>
+        </ul>
+        <div class="lang-switch" role="group" data-i18n-aria="aria.langSwitch" aria-label="Выбор языка">
+          <button type="button" class="lang-btn" data-lang="kk" aria-pressed="false" data-i18n="lang.kk">KK</button>
+          <button type="button" class="lang-btn active" data-lang="ru" aria-pressed="true" data-i18n="lang.ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" data-i18n="lang.en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 data-i18n="header.name">Yestay Ali</h1>
+          <p data-i18n="hero.subtitle">Студент 3-го курса KBTU · Компьютерные технологии и программное обеспечение</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2 data-i18n="about.title">Обо мне</h2>
+        <p data-i18n="about.text1">Меня зовут Естай Али. Я студент 3 курса KBTU по программе бакалавриата «Компьютерные технологии и программное обеспечение».</p>
+        <p data-i18n="about.text2">IT я выбрал, потому что всё моё школьное окружение интересовалось программированием, а в мои последние школьные годы эта сфера стремительно росла. Можно сказать, что я выбрал эту специальность на подсознательном уровне.</p>
+        <p data-i18n="about.text3">В 11 классе профильными предметами у меня были информатика и математика. Весь год я больше готовился к математике, понимая, что информатика у меня намного сильнее.</p>
+        <p data-i18n="about.text4">В программировании мне нравится свобода действий: можно создать что угодно, главное - правильно написать код. А ещё мне увлекательно разбираться, как всё устроено.</p>
+      </div>
+    </section>
+
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="education.title">Образование</h2>
+        <ul class="edu-list">
+          <li class="edu-item">
+            <span class="edu-dot" aria-hidden="true"></span>
+            <div class="edu-content">
+              <p><span data-i18n="education.schoolLabel">Предыдущая школа:</span> <span data-i18n="education.school">Secondary Technical Gymnasium</span></p>
+            </div>
+          </li>
+          <li class="edu-item">
+            <span class="edu-dot" aria-hidden="true"></span>
+            <div class="edu-content">
+              <h3 data-i18n="education.university">KBTU (Казахско-Британский технический университет)</h3>
+            </div>
+          </li>
+          <li class="edu-item">
+            <span class="edu-dot" aria-hidden="true"></span>
+            <div class="edu-content">
+              <p data-i18n="education.program">Бакалавриат «Компьютерные технологии и программное обеспечение»</p>
+            </div>
+          </li>
+          <li class="edu-item">
+            <span class="edu-dot" aria-hidden="true"></span>
+            <div class="edu-content">
+              <p data-i18n="education.year">3-й курс (5-й семестр)</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="subjects" class="section">
+      <div class="container">
+        <h2 data-i18n="subjects.title">Пройденные предметы</h2>
+        <div class="card-grid subjects-grid">
+          <article class="card">
+            <h3 data-i18n="subjects.s1.name">Programming Principles 1</h3>
+            <p data-i18n="subjects.s1.desc">Основы программирования: переменные, условия, циклы и написание простых программ.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s2.name">Programming Principles 2</h3>
+            <p data-i18n="subjects.s2.desc">Углублённая практика программирования: функции, базовые структуры данных и более крупные задания.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s3.name">Calculus 1</h3>
+            <p data-i18n="subjects.s3.desc">Пределы, производные и основы интегрального исчисления.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s4.name">Calculus 2</h3>
+            <p data-i18n="subjects.s4.desc">Интегралы более высокого уровня, ряды и функции нескольких переменных.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s5.name">Linear Algebra for Engineers</h3>
+            <p data-i18n="subjects.s5.desc">Матрицы, векторы и системы линейных уравнений с инженерными приложениями.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s6.name">Information and Communication Technology</h3>
+            <p data-i18n="subjects.s6.desc">Основы устройства компьютеров, офисные инструменты, сети и интернет-технологии.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s7.name">Discrete Structures</h3>
+            <p data-i18n="subjects.s7.desc">Логика, множества, графы и комбинаторика - математическая основа информатики.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s8.name">Statistics</h3>
+            <p data-i18n="subjects.s8.desc">Сбор и анализ данных, вероятность и статистические методы.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s9.name">Databases</h3>
+            <p data-i18n="subjects.s9.desc">Реляционные модели данных, язык SQL и проектирование баз данных.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s10.name">Algorithms and Data Structures</h3>
+            <p data-i18n="subjects.s10.desc">Классические алгоритмы, оценка сложности и основные структуры данных.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s11.name">Web Development</h3>
+            <p data-i18n="subjects.s11.desc">HTML, CSS, JavaScript и создание веб-страниц и приложений.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s12.name">Operating Systems and System Programming</h3>
+            <p data-i18n="subjects.s12.desc">Устройство операционных систем: процессы, память и низкоуровневое программирование.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="subjects.s13.name">Object-Oriented Programming and Design</h3>
+            <p data-i18n="subjects.s13.desc">Классы, объекты, принципы и шаблоны проектирования для удобного сопровождения кода.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="projects.title">Проекты</h2>
+        <p class="projects-intro" data-i18n="projects.intro">Учебные проекты, выполненные с помощью ИИ-ассистента; я проверял, тестировал и исправлял код.</p>
+        <div class="card-grid projects-grid">
+          <article class="card">
+            <h3 data-i18n="projects.p1.title">Smart Campus: каталог комнат и фильтр</h3>
+            <p data-i18n="projects.p1.desc">Проверка доступности комнат с каталогом из 4+ комнат, фильтрацией по вместимости и оборудованию; проект разделён на модули, есть 10+ автоматических тестов.</p>
+            <ul class="tech-list" data-i18n-tech="projects.p1.tech" data-i18n-aria="aria.technologies"></ul>
+          </article>
+          <article class="card">
+            <h3 data-i18n="projects.p2.title">Smart Campus: обзор рисков и рефакторинг</h3>
+            <p data-i18n="projects.p2.desc">Аудит проекта: поиск рисков, проверка замечаний ИИ-ревьюера, исправление двух реальных проблем, файл инструкций AGENTS.md.</p>
+            <ul class="tech-list" data-i18n-tech="projects.p2.tech" data-i18n-aria="aria.technologies"></ul>
+          </article>
+          <article class="card">
+            <h3 data-i18n="projects.p3.title">Smart Campus: «Объяснить доступность»</h3>
+            <p data-i18n="projects.p3.desc">Кнопка, которая одним предложением объясняет решение проверялки через адаптер к (моковой) языковой модели с резервным текстом; ревью кода ИИ-агентом.</p>
+            <ul class="tech-list" data-i18n-tech="projects.p3.tech" data-i18n-aria="aria.technologies"></ul>
+          </article>
+          <article class="card">
+            <h3 data-i18n="projects.p4.title">Smart Campus: код против low-code</h3>
+            <p data-i18n="projects.p4.desc">Одна и та же функция, реализованная дважды - в коде и в Google Sheets, проверенная 8 общими тестами; сравнение по трудозатратам и безопасности.</p>
+            <ul class="tech-list" data-i18n-tech="projects.p4.tech" data-i18n-aria="aria.technologies"></ul>
+          </article>
+          <article class="card">
+            <h3 data-i18n="projects.p5.title">Калькулятор поздней сдачи</h3>
+            <p data-i18n="projects.p5.desc">Калькулятор итоговой оценки со штрафом за позднюю сдачу, реализованный в коде и в Google Sheets, с ИИ-ревью и двумя исправлениями.</p>
+            <ul class="tech-list" data-i18n-tech="projects.p5.tech" data-i18n-aria="aria.technologies"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="section">
+      <div class="container">
+        <h2 data-i18n="achievements.title">Достижения и хобби</h2>
+        <div class="two-col">
+          <div class="card">
+            <h3 data-i18n="achievements.listTitle">Достижения</h3>
+            <ul>
+              <li data-i18n="achievements.a1">Первый разряд по шахматам. Шахматами увлекаюсь с детства: это одна из немногих игр, которая одновременно простая и сложная.</li>
+              <li data-i18n="achievements.a2">Плавание - с детства, на любительском уровне.</li>
+              <li data-i18n="achievements.a3">Ментальная арифметика в младших классах - сертификат об окончании курса.</li>
+              <li data-i18n="achievements.a4">В старших классах заработал первые деньги: заказывал одежду известных брендов из США и перепродавал её в Казахстане.</li>
+              <li data-i18n="achievements.a5">На 2 курсе работал логистом, но недолго, так как работа мешала учёбе.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 data-i18n="achievements.hobbiesTitle">Хобби</h3>
+            <ul>
+              <li data-i18n="achievements.h1">Верховая езда - с конца 11 класса, на любительском уровне.</li>
+              <li data-i18n="achievements.h2">Гольф - с конца 1 курса: после переезда мы с семьёй жили недалеко от гольф-клуба, решили попробовать с друзьями, и мне понравилось.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="plans.title">Планы на будущее</h2>
+        <p data-i18n="plans.text">Сейчас моя главная цель - окончить 3 курс. На 4 курсе я планирую работать в IT-компании моего дяди. Затем хочу поступить в магистратуру в Германии по направлению «разработка и инженерия программного обеспечения», потому что там сильное IT-направление. Вернувшись, хочу открыть своё дело и параллельно работать в компании дяди.</p>
+      </div>
+    </section>
+
+    <section id="contacts" class="section">
+      <div class="container">
+        <h2 data-i18n="contacts.title">Контакты</h2>
+        <ul class="contacts-list">
+          <li>
+            <span data-i18n="contacts.github">GitHub:</span>
+            <a href="https://github.com/YestayyAli" target="_blank" rel="noopener noreferrer"
+               data-i18n="contacts.githubLink">github.com/YestayyAli</a>
+          </li>
+          <li>
+            <span data-i18n="contacts.email">Университетская почта:</span>
+            <a href="mailto:a_yestay@kbtu.kz" data-i18n="contacts.emailLink">a_yestay@kbtu.kz</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.privacy">Сайт не собирает персональные данные и не использует cookies, аналитику или рекламу; в localStorage браузера сохраняется только выбранный язык; телефон, домашний адрес и номер студенческого билета не публикуются.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" data-i18n-aria="aria.backToTop"
+          aria-label="Вернуться наверх" hidden>
+    <span aria-hidden="true">↑</span>
+  </button>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+@startsalt wireframe-mobile
+' Mobile wireframe, 360 px wide (low fidelity); the menu is behind the hamburger button
+{+
+  { Yestay Ali | [KK] [RU] [EN] | [☰] }
+  ==
+  { Menu (opens with ☰): }
+  { [About] }
+  { [Education] }
+  { [Subjects] }
+  { [Projects] }
+  { [Achievements] }
+  { [Plans] }
+  { [Contacts] }
+  ==
+  { "About me" }
+  { Short introduction }
+  ..
+  { "Education" }
+  { KBTU, major and year }
+  { Secondary Technical Gymnasium }
+  ..
+  { "Completed subjects" }
+  { [Subject card] }
+  { [Subject card] }
+  { [ ... one column ... ] }
+  ..
+  { "Projects" }
+  { [Project card] }
+  { [ ... one column ... ] }
+  ..
+  { "Achievements and hobbies" }
+  ..
+  { "Future plans" }
+  ..
+  { "Contacts" }
+  { [GitHub] }
+  { [E-mail] }
+  ==
+  { Footer: privacy statement }
+}
+@endsalt

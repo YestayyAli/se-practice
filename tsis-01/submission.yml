@@ -1,0 +1,62 @@
+# tsis-01/submission.yml — your declaration for the TSIS (the brief's 04_Demo.txt, as facts).
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# NO CREDENTIALS of any kind: no passwords, no test accounts. A login is shown at the defence.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "tsis-01"           # do not edit
+
+student:
+  name: Yestay Ali
+  student_id: 24B030255
+  group: practice time 18:00-19:00
+  github: YestayyAli
+
+assistant:
+  tool: Bolt.new
+  model: not displayed
+
+site:
+  url: https://yestay-ali.free.nf
+  final_commit: f9da98c
+  release_tag: tsis-01-release
+  launch_date: 2026-12-11
+  languages: [kk, ru, en]
+  authentication: none
+
+counts:
+  functional_requirements: 10
+  nonfunctional_requirements: 7
+  user_stories: 6
+  acceptance_criteria: 6
+  tests: 16
+  tests_passed: 14
+  exchanges: 8
+
+checker:
+  pass: 26
+  fail: 0
+  error: 0
+  commit: 7a03415
+  known_fails: []
+
+review_findings:
+  - "NFR-01: site/.htaccess had no redirect from http to https; added in ba80bf9 and checked on the deployed site in T-12 - accepted"
+  - "T-15: sections started with opacity 0, so the page was empty without JavaScript; hidden only under the .js class in ba80bf9 - accepted"
+  - "FR-08: the reviewer asked to bring back the olympiad from the old first prompt; it is not a current fact about me - rejected"
+
+honesty:
+  free_plans_only:  yes              # yes | no   no subscription, host or domain was bought
+  content_truthful:  yes             # yes | no   every fact about me on the site is true
+  no_private_data_published:  yes    # yes | no   no student ID, address, phone, grades or documents
+  permissions_obtained:  yes         # yes | no   for anything about another person (yes if there is none)
+  translations_reviewed:  yes        # yes | no   I reviewed every language myself
+  runs_unedited:  yes                # yes | no   every prompt, response and result is pasted as it was
+  ai_usage_disclosed:  yes           # yes | no   AI_USAGE.md and ai-evidence.md are complete
